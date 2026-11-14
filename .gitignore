@@ -1,0 +1,16 @@
+# Raw data is large; recreate it with get_data.py
+data_raw/
+*.csv.gz
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
