@@ -18,7 +18,7 @@ US$100,000 (2024 dollars), among US events from 2010 to 2024?
 pip install -r requirements.txt
 python get_data.py                 # downloads raw files into data_raw/
 python analysis/01_clean.py        # builds data_processed/events.parquet
-# then run the remaining analysis/ scripts in numeric order
+
 ```
 
 ## Layout
@@ -46,4 +46,4 @@ AI_USE.md          AI-use log (required by the course)
 | US Census county population estimates | https://www2.census.gov/programs-surveys/popest/datasets/ | US government public data |
 | BLS CPI-U (CPIAUCSL) via FRED | https://fred.stlouisfed.org/series/CPIAUCSL | Public; cite FRED |
 
-Access dates are recorded in `data_raw/ACCESS_LOG.txt` when `get_data.py` runs.
+

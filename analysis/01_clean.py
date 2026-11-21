@@ -67,11 +67,10 @@ states["REGION"] = pd.to_numeric(states["REGION"]).map(REGION_NAMES)
 
 n0 = len(ev)
 ev = ev[ev["CZ_TYPE"].isin(["C", "Z"])]
-log(f"Excluded marine events (CZ_TYPE = M): {n0 - len(ev):,}")
 
 n0 = len(ev)
 ev = ev[ev["STATE_FIPS"].isin(states["STATE_FIPS"])]
-log(f"Excluded events outside the 50 states + DC (territories, other areas): {n0 - len(ev):,}")
+log(f"Excluded events outside the 50 states + DC (marine areas, territories): {n0 - len(ev):,}")
 ev = ev.merge(states[["STATE_FIPS", "REGION"]], on="STATE_FIPS", how="left")
 
 # ---------------------------------------------------------------- 3. Damage and outcome

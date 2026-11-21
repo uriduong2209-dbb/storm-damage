@@ -1,7 +1,6 @@
 Raw NOAA rows (15 files, 2010-2024): 965,331
 Duplicate EVENT_IDs removed: 0
-Excluded marine events (CZ_TYPE = M): 0
-Excluded events outside the 50 states + DC (territories, other areas): 40,578
+Excluded events outside the 50 states + DC (marine areas, territories): 40,578
 Damage status: zero 540,804 (58.5%), positive 205,447 (22.2%), missing 178,502 (19.3%)
 High damage (>= $100,000, 2024 dollars): 26,841
 High damage in nominal dollars (for comparison): 25,299
