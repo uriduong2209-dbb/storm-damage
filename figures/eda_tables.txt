@@ -1,0 +1,174 @@
+# EDA tables (analysis/02_eda.py)
+
+## Class balance (training years, known damage)
+events         496191.0000
+high_damage     19884.0000
+rate                0.0401
+
+## High damage by event type (training)
+                     events    high    rate  share_of_all_high  cum_share
+event_type                                                               
+Thunderstorm Wind    131139  3539.0  0.0270             0.1780     0.1780
+Flash Flood           37553  3438.0  0.0916             0.1729     0.3509
+Tornado               11935  3114.0  0.2609             0.1566     0.5075
+Flood                 27505  2666.0  0.0969             0.1341     0.6416
+Hail                  78702  1300.0  0.0165             0.0654     0.7070
+High Wind             27370   957.0  0.0350             0.0481     0.7551
+Lightning              4961   803.0  0.1619             0.0404     0.7955
+Winter Storm          25652   688.0  0.0268             0.0346     0.8301
+Wildfire               2999   443.0  0.1477             0.0223     0.8523
+Tropical Storm         1503   425.0  0.2828             0.0214     0.8737
+Ice Storm              1796   342.0  0.1904             0.0172     0.8909
+Blizzard               5100   280.0  0.0549             0.0141     0.9050
+Heavy Snow            18667   275.0  0.0147             0.0138     0.9188
+Strong Wind           10043   238.0  0.0237             0.0120     0.9308
+Lake-Effect Snow       1299   173.0  0.1332             0.0087     0.9395
+Coastal Flood          1321   146.0  0.1105             0.0073     0.9468
+Winter Weather        29181   122.0  0.0042             0.0061     0.9530
+Heavy Rain            12381   121.0  0.0098             0.0061     0.9591
+Hurricane (Typhoon)     157   119.0  0.7580             0.0060     0.9650
+Cold/Wind Chill        3634   106.0  0.0292             0.0053     0.9704
+
+## Damage status share by year (all years)
+damage_status  missing  positive   zero
+year                                   
+2010             0.169     0.273  0.558
+2011             0.171     0.278  0.551
+2012             0.183     0.245  0.571
+2013             0.150     0.238  0.612
+2014             0.172     0.218  0.610
+2015             0.170     0.229  0.601
+2016             0.204     0.220  0.576
+2017             0.180     0.246  0.575
+2018             0.193     0.196  0.611
+2019             0.194     0.216  0.591
+2020             0.212     0.213  0.575
+2021             0.202     0.198  0.600
+2022             0.233     0.168  0.599
+2023             0.237     0.186  0.577
+2024             0.215     0.207  0.578
+
+## Damage status by event type (all years, 20 most common types)
+                         missing  positive   zero  events
+event_type                                               
+Thunderstorm Wind          0.195     0.452  0.353  254703
+Hail                       0.282     0.068  0.650  149058
+Flash Flood                0.000     0.358  0.642   56744
+Winter Weather             0.252     0.028  0.720   56338
+Drought                    0.294     0.005  0.701   53769
+High Wind                  0.173     0.128  0.699   51816
+Winter Storm               0.204     0.065  0.730   44342
+Flood                      0.000     0.269  0.731   39021
+Heavy Snow                 0.197     0.025  0.777   34463
+Tornado                    0.156     0.495  0.350   21585
+Heat                       0.240     0.000  0.760   20015
+Heavy Rain                 0.111     0.033  0.855   19760
+Excessive Heat             0.160     0.006  0.834   18037
+Strong Wind                0.102     0.841  0.057   15596
+Extreme Cold/Wind Chill    0.265     0.019  0.716   11260
+Dense Fog                  0.279     0.012  0.709   10330
+Frost/Freeze               0.168     0.006  0.826    9228
+Blizzard                   0.269     0.057  0.675    8900
+Cold/Wind Chill            0.253     0.027  0.721    7372
+Lightning                  0.024     0.818  0.159    6268
+
+## Damage status by region (all years)
+damage_status  missing  positive   zero
+region                                 
+Midwest          0.214     0.169  0.617
+Northeast        0.217     0.361  0.422
+South            0.198     0.283  0.519
+West             0.125     0.097  0.778
+
+## Share of missing damage across forecast offices (all years)
+count    120.000
+mean       0.168
+std        0.195
+min        0.000
+10%        0.002
+50%        0.078
+90%        0.452
+max        0.936
+
+## Numeric predictors (training): summary
+                   count        mean         std        min         50%          90%          99%          max
+duration_hours  603893.0       45.88      156.44       0.00        0.23        41.00       743.98       743.98
+magnitude       309379.0       35.00       25.35       0.00       50.00        60.00        74.00       174.00
+tor_length       13749.0        3.09        4.23       0.01        1.54         7.92        20.73        41.88
+tor_width        13749.0      191.90      293.82       1.00       90.00       486.00      1420.40      4576.00
+pop_county      370785.0   192089.96   489774.59      84.00    43958.00    494336.00   2180085.00  10105708.00
+pop_state       603893.0  8346350.01  8394549.39  564487.00  5639632.00  20613477.00  39358497.00  39512223.00
+
+## Missing share of predictors (training)
+duration_hours    0.000
+magnitude         0.488
+magnitude_type    0.665
+flood_cause       0.891
+tor_f_scale       0.977
+begin_lat         0.386
+pop_county        0.386
+pop_state         0.000
+
+## High-damage rate by region (training)
+           events    rate
+region                   
+Midwest    169992  0.0415
+Northeast   50211  0.0425
+South      190264  0.0453
+West        85724  0.0243
+
+## High-damage rate by season (training)
+        events    rate
+season                
+autumn   67318  0.0479
+spring  139251  0.0460
+summer  176026  0.0386
+winter  113596  0.0305
+
+## High-damage rate by cz_type (training)
+         events    rate
+cz_type                
+C        308364  0.0488
+Z        187827  0.0258
+
+## County- vs zone-coded share by event type (training, 15 most common)
+cz_type                    C    Z
+event_type                       
+Thunderstorm Wind        1.0  0.0
+Hail                     1.0  0.0
+Winter Weather           0.0  1.0
+Flash Flood              1.0  0.0
+Drought                  0.0  1.0
+Winter Storm             0.0  1.0
+High Wind                0.0  1.0
+Flood                    1.0  0.0
+Heavy Snow               0.0  1.0
+Heavy Rain               1.0  0.0
+Tornado                  1.0  0.0
+Strong Wind              0.0  1.0
+Heat                     0.0  1.0
+Excessive Heat           0.0  1.0
+Extreme Cold/Wind Chill  0.0  1.0
+
+## High-damage rate by event type x region (training, top 8 types)
+region             Midwest  Northeast   South    West
+event_type                                           
+Flash Flood         0.1086     0.1153  0.0841  0.0674
+Flood               0.1090     0.1052  0.0704  0.1206
+Hail                0.0171     0.0028  0.0198  0.0096
+High Wind           0.0549     0.1562  0.0240  0.0140
+Lightning           0.1889     0.0863  0.1885  0.0761
+Thunderstorm Wind   0.0346     0.0132  0.0243  0.0357
+Tornado             0.2304     0.2802  0.3053  0.0674
+Winter Storm        0.0368     0.0383  0.0382  0.0033
+
+## Tornado high-damage rate by EF rating (training) - leakage check
+             events    rate
+tor_f_scale                
+EF0            5997  0.0687
+EF1            4125  0.3721
+EF2            1154  0.7296
+EF3             309  0.8317
+EF4              71  0.8169
+EF5              11  0.9091
+EFU             268  0.0000
