@@ -18,10 +18,15 @@ US$100,000 (2024 dollars), among US events from 2010 to 2024?
 pip install -r requirements.txt
 python get_data.py                 # downloads raw files into data_raw/
 python analysis/01_clean.py        # builds data_processed/events.parquet
-
+python analysis/02_eda.py
+python analysis/03_baseline.py
+python analysis/04_lasso.py
+python analysis/05_random_forest.py
 ```
 
 ## Layout
+
+See [project documentation](documents/README.md) for the model design and prediction files.
 ```
 get_data.py        download NOAA Storm Events, Census population, CPI-U
 data_raw/          raw downloads (not committed; recreate with get_data.py)
