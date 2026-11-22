@@ -6,10 +6,13 @@
 (type, magnitude, timing, duration, location) prioritise events whose property damage reaches
 US$100,000 (2024 dollars), among US events from 2010 to 2024?
 
-## Team
+The current presenters are Duong Hue Linh, Zhang Yakun and Nguyen Le Quynh Nhu. See the [presentation schedule](slides/README.md).
+
+## Team roles in the approved proposal
 | Member | Role |
 |---|---|
-| Duong Hue Linh | Data download, cleaning, joins, data dictionary; EDA, missingness and leakage checks; baseline |
+| Nguyen Phuoc Hao | Data download, cleaning, joins, data dictionary |
+| Duong Hue Linh | EDA, missingness and leakage checks, baseline |
 | Zhang Yakun | Lasso logistic regression, random forest, tuning |
 | Nguyen Le Quynh Nhu | Evaluation, uncertainty, figures, report |
 
@@ -22,6 +25,9 @@ python analysis/02_eda.py
 python analysis/03_baseline.py
 python analysis/04_lasso.py
 python analysis/05_random_forest.py
+python analysis/06_evaluate.py
+python report/build-report.py
+python slides/build-slides.py
 ```
 
 ## Layout
