@@ -1,9 +1,9 @@
-# 项目文档
+# Project documentation
 
-本目录帮助新成员理解风暴损失排序项目的架构、数据和建模产物。
+These guides introduce the data, analysis workflow, and model outputs used to rank storm events for damage inspection.
 
-| 文档 | 用途 |
+| Guide | What it covers |
 |---|---|
-| [架构概览](architecture.md) | 技术栈、分析流程和设计模式 |
-| [模型训练与调参](modeling.md) | 模型输入、选参口径和交接格式 |
-| [数据指南](../DATA_GUIDE.md) | 原始数据、清洗规则、字段和基线结果 |
+| [Architecture overview](architecture.md) | Tools, analysis stages, and design patterns |
+| [Model training and tuning](modeling.md) | Model inputs, criteria for selecting parameters, and the prediction files used for evaluation |
+| [Data guide](../DATA_GUIDE.md) | Data sources, cleaning rules, field definitions, and baseline results |

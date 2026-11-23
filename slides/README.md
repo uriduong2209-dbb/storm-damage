@@ -1,29 +1,29 @@
-# 三人课堂展示
+# Three-person class presentation
 
-[可编辑幻灯片](storm-damage-slides.pptx)含英文讲者备注。[展示 PDF](storm-damage-slides.pdf)和 PowerPoint 每页页脚均标出当页讲者。
+The [editable PowerPoint](storm-damage-slides.pptx) includes speaker notes in English. The footer on each slide identifies the speaker in both the PowerPoint and the [presentation PDF](storm-damage-slides.pdf).
 
-## 试讲安排
+## Rehearsal schedule
 
-整场预计 13 分 30 秒，三人各讲一段，共交接两次。
+Allow 13 minutes 30 seconds. Each presenter covers one block of slides, with two handoffs.
 
-| 页码 | 讲者 | 时间 | 内容 |
+| Slides | Speaker | Time | Topics |
 |---|---|---|---|
-| 1–3 | Duong Hue Linh | 3 分 30 秒 | 说明应急管理部门的核查决策、三套数据如何合并，以及为什么要区分零损失和损失未知。 |
-| 4–6 | Zhang Yakun | 4 分 30 秒 | 解释时间切分、模型和调参依据，用相同核查预算说明随机森林多找到的 474 条高损失事件。 |
-| 7–11 | Nguyen Le Quynh Nhu | 5 分 30 秒 | 从冰雹漏检讲到概率校准、西部留出和两项敏感性分析，最后提出本地试点建议。 |
+| 1–3 | Duong Hue Linh | 3 min 30 sec | Introduce the inspection decision, explain how the three data sources fit together, and distinguish recorded zero loss from unknown loss. |
+| 4–6 | Zhang Yakun | 4 min 30 sec | Explain the time split, model choices, and tuning criterion. Show how the forest found 474 additional high-loss events with the same inspection budget. |
+| 7–11 | Nguyen Le Quynh Nhu | 5 min 30 sec | Discuss missed hail events, probability calibration, the held-out West, and two sensitivity analyses. Close with the proposed local pilot. |
 
-## 交接与复现
+## Handoffs and rebuilding the slides
 
-第 3 页和第 6 页的 PowerPoint 备注附有英文交接句。从项目根目录运行 `python slides/build-slides.py` 可用[源文件](build-slides.py)重新生成幻灯片。
+The PowerPoint notes on slides 3 and 6 include the English handoff lines. To rebuild the deck from the [source file](build-slides.py), run `python slides/build-slides.py` from the project root.
 
-## 离线 HTML 演示
+## Offline HTML presentation
 
-双击 [HTML 幻灯片](storm-damage-slides.html)。方向键或屏幕按钮控制翻页和分步揭示，下拉菜单可跳页，F 切换全屏，N 显示或收起英文讲者提示。投影时请留意，提示会显示在同一个窗口。
+Open the [HTML deck](storm-damage-slides.html) in a browser. Use the arrow keys or on-screen buttons to move between slides and reveal steps. The dropdown jumps to a slide. Press **F** to toggle full screen or **N** to show or hide the English speaker notes. The notes appear in the projected window.
 
-第 3、5、9 页支持现场选择。先请观众判断空白损失、选参指标或西部部署方案，再点击选项查看实际试验结果。橙色说明当前取舍，修正按钮重新计算展示条的长度并切换到另一组已测结果。Replay 可重新发起同一题，Inspect the project evidence 可展开原始比较。动画遵循浏览器的减少动态效果设置。
+Slides 3, 5, and 9 invite the audience to choose how to handle unknown losses, which tuning metric to use, or which ranking to deploy in the West. Select an option to reveal the measured outcome. Orange feedback explains the trade-off. The correction button switches to the alternative result and updates the bar lengths. **Replay** resets the question, and **Inspect the project evidence** opens the underlying comparison. Animations respect the browser's reduced-motion setting.
 
-封面地图使用 2010–2019 年美国本土连续州范围内有起始坐标的 369,194 条训练期记录。浅色点表示事件起点，暖色点标出按 2024 年币值达到 10 万美元的已知高损失事件。点可能重叠，色密度还受报告覆盖影响。正文按研究章节左右排版，窄屏时改为上下阅读。
+The cover map plots 369,194 training records from 2010–2019 with start coordinates in the contiguous United States. Light dots mark event starts. Warm dots mark events with known property losses of at least $100,000 in 2024 dollars. Points can overlap, and reporting coverage affects their density. Each research section uses a two-column layout that stacks vertically on narrow screens.
 
-第 5 页可展开浅层 CART 示例，切换四种龙卷风持续时间，查看对应训练叶节点的高损失比例。第 6 页默认呈现三步动画，点击 Play 自动播放，或按右方向键逐步展示同等预算下的基线、森林命中数及切换分母后的召回率。三种方法的置信区间可以展开查看。
+On slide 5, expand the shallow CART decision tree example and choose among four tornado durations to see the share of high-loss events in each corresponding training leaf. Slide 6 opens with a three-step animation. Click **Play** or press the right arrow to compare baseline and forest hits at the same budget, then switch the denominator to see recall. Expand the comparison to view confidence intervals for all three methods.
 
-第 2 页跟踪一笔 2010 年的损失如何折算并跨过门槛，第 4 页沿事件时间线解释评级信息何时才可用，第 9 页先预测西部赢家再揭晓命中数。这三页可点 Play 自动播放，也可按右键分步讲解。翻页会停止当前动画。
+Slide 2 follows a 2010 loss estimate through inflation adjustment to show how it crossed the threshold. Slide 4 uses an event timeline to show when a tornado rating becomes available. Slide 9 asks the audience to predict which model wins in the West before revealing the hit counts. On these slides, click **Play** for automatic playback or press the right arrow to advance one step at a time. Changing slides stops the animation.

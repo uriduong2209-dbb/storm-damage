@@ -1,9 +1,9 @@
-# 英文报告
+# Final report
 
-[最终报告](storm-damage-report.pdf) 用四页 A4 展示研究问题、方法、测试结果和局限。从项目根目录运行 `python report/build-report.py` 可用[源文件](build-report.py)重新生成。先运行 `python analysis/06_evaluate.py` 生成最终结果和图表。
+The [four-page A4 report](storm-damage-report.pdf) presents the research question, methods, test results, and limitations. To rebuild it from the project root, run `python analysis/06_evaluate.py` to generate the results and figures, then run `python report/build-report.py` to render the [report source](build-report.py).
 
-## 提交核对
+## Submission checklist
 
-- [ ] 团队确认署名、实际贡献和 AI 使用披露。
+- [ ] Confirm the author list, each member's actual contributions, and the AI-use disclosure with the team.
 
-- [ ] 数据或模型更新后，将叙述中的数字与新评估结果逐项核对。
+- [ ] After any data or model update, check each number in the text against the new evaluation results.
