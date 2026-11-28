@@ -51,9 +51,13 @@ def features(frame, encoder, *, lasso, fit):
     return matrix, names
 
 
-def make_encoder(lasso, include_ef):
-    categories = CATEGORICAL.copy()
-    if lasso:
+def make_encoder(lasso, include_ef, use_region=True):
+    # In the West hold-out, "region" and "event_type / region" are never seen
+    # for West events (one-hot encodes them as all zeros), so they are dropped
+    # and the model must rely on plain event_type, which transfers to an
+    # unseen region.
+    categories = [c for c in CATEGORICAL if use_region or c != "region"]
+    if lasso and use_region:
         categories.append("event_type_region")
     if include_ef:
         categories.append("tor_f_scale")
@@ -82,7 +86,11 @@ def make_model(kind, params):
 
 def fit_score(kind, scenario, train, tune, score, candidates):
     lasso = kind == "lasso"
-    encoder = make_encoder(lasso, include_ef=scenario == "with_ef")
+    encoder = make_encoder(
+        lasso,
+        include_ef=scenario == "with_ef",
+        use_region=scenario != "west_holdout",
+    )
     x_train, names = features(train, encoder, lasso=lasso, fit=True)
     x_tune, _ = features(tune, encoder, lasso=lasso, fit=False)
     y_train = train["label"].to_numpy()

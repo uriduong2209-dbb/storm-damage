@@ -1,166 +1,166 @@
 feature,coefficient
-category__event_type_Hail,33.25858643714225
-category__event_type_region_Hail / Midwest,16.39542567287768
-category__event_type_Hail × magnitude,16.052075078141925
-category__event_type_region_Hail / South,12.603644848176856
-category__event_type_Thunderstorm Wind,-9.763943414965384
-category__event_type_Strong Wind,-8.725978047151303
-category__event_type_High Wind,-8.657542130613107
-category__event_type_region_Hail / Midwest × magnitude,6.214069376702879
-numeric__missingindicator_magnitude,-5.580459297054951
-category__event_type_region_Hail / South × magnitude,5.296682752271984
-category__event_type_Drought,-4.025893911239153
-category__event_type_region_Strong Wind / Midwest,-3.596182668969098
-category__event_type_Funnel Cloud,-3.5482386467920044
-numeric__magnitude,3.3960373073426386
-category__event_type_Heat,-3.2735975820928878
+category__event_type_Hail,33.258586437141254
+category__event_type_region_Hail / Midwest,16.395425672877714
+category__event_type_Hail × magnitude,16.052075078141936
+category__event_type_region_Hail / South,12.603644848177492
+category__event_type_Thunderstorm Wind,-9.76394341496591
+category__event_type_Strong Wind,-8.725978047151232
+category__event_type_High Wind,-8.657542130613558
+category__event_type_region_Hail / Midwest × magnitude,6.214069376702771
+numeric__missingindicator_magnitude,-5.580459297055172
+category__event_type_region_Hail / South × magnitude,5.296682752272211
+category__event_type_Drought,-4.025893911239218
+category__event_type_region_Strong Wind / Midwest,-3.59618266896953
+category__event_type_Funnel Cloud,-3.5482386467920053
+numeric__magnitude,3.3960373073426293
+category__event_type_Heat,-3.2735975820928673
 category__event_type_region_Tsunami / West,3.1935845425932974
-category__event_type_region_Hurricane (Typhoon) / South,3.1726553554165746
-category__event_type_region_Cold/Wind Chill / Midwest,-2.9085489009355356
-category__event_type_Tornado,2.8697586802719566
-category__event_type_region_Frost/Freeze / West,2.715419424571855
-category__event_type_region_Storm Surge/Tide / South,2.52223111790446
-category__event_type_Rip Current,-2.3907482630659507
-category__event_type_Lightning,2.3413609037026775
-category__event_type_Frost/Freeze,-2.3322498821370083
-category__event_type_Strong Wind × magnitude,-2.3174576080824605
-category__event_type_region_Lakeshore Flood / Northeast,2.273432111100392
-category__event_type_Astronomical Low Tide,-2.230028798621596
-category__event_type_region_Heavy Rain / West,2.21087583910858
-category__event_type_High Wind × magnitude,-2.156960065187402
-category__event_type_region_High Wind / West,-2.1401184490620837
-category__event_type_region_High Surf / West,-2.103645865250707
-category__event_type_Flash Flood,2.0387832757684414
-category__event_type_region_Heat / South,-1.998056651887603
-category__event_type_region_High Wind / South,-1.9967094805403973
-category__event_type_region_Dense Fog / Midwest,-1.9771412022706378
-category__event_type_Winter Weather,-1.9636221672285334
-category__event_type_region_Drought / West,-1.8980071019814877
-category__event_type_Tropical Storm,1.8566861123543954
-category__event_type_region_Excessive Heat / South,-1.8059078941254303
-category__event_type_Excessive Heat,-1.7762843109001534
-category__event_type_region_Strong Wind / South,-1.7754276165156329
-category__event_type_region_Frost/Freeze / South,-1.7703579782258951
-category__event_type_region_Frost/Freeze / Midwest,-1.7607235104933128
-category__event_type_region_Cold/Wind Chill / South,1.7497207631856557
-category__event_type_region_Dense Fog / South,-1.7427497594056787
-category__event_type_region_Thunderstorm Wind / South,-1.7318083019729953
-category__event_type_Ice Storm,1.7123465108315488
-category__event_type_Flood,1.666226913757406
-category__event_type_Tsunami,1.5882749835839938
-category__event_type_Debris Flow,1.5639092721768473
-category__event_type_region_Winter Storm / West,-1.5581539599171763
-category__event_type_region_Thunderstorm Wind / Northeast,-1.539908851054653
-category__event_type_region_Wildfire / Northeast,-1.4524079608326521
-category__event_type_region_High Wind / Midwest,-1.449288419824503
-category__event_type_region_Blizzard / South,1.4143638693937737
-category__event_type_Lake-Effect Snow,1.404663792586908
-category__event_type_Lakeshore Flood,1.3980186707342663
-category__event_type_region_Thunderstorm Wind / Midwest,-1.3276389758355058
-category__event_type_Coastal Flood,1.3269661378103719
-category__event_type_region_High Surf / Northeast,1.2833066427996302
-category__event_type_region_Extreme Cold/Wind Chill / Midwest,-1.2708166655917275
-category__event_type_Wildfire,1.2614025758240173
-category__event_type_Hurricane (Typhoon),1.24919463479745
-category__event_type_region_Strong Wind / Northeast,-1.2358016547638655
-category__event_type_Cold/Wind Chill,-1.2129001433307687
-category__event_type_region_Tropical Depression / South,1.1998265118235265
-category__event_type_Tropical Depression,1.1998265118235265
-category__event_type_region_Excessive Heat / Midwest,1.179960412204773
-category__event_type_region_Heavy Snow / West,-1.174486054364281
-category__event_type_region_High Wind / South × magnitude,-1.159208857949402
-category__event_type_region_Tropical Storm / Northeast,1.1459305458544125
-category__event_type_region_Strong Wind / West × magnitude,-1.093585184168436
-category__event_type_region_Flood / West,1.0473694749517897
-category__event_type_Dense Fog,-1.0337537608640543
-category__event_type_region_Drought / South,-1.0084212461514126
-category__event_type_region_Drought / Midwest,0.965051495244826
-category__event_type_Heavy Rain,-0.946420682756036
-category__region_Midwest × magnitude,0.9085829894811029
-category__event_type_Thunderstorm Wind × magnitude,-0.8990587002184567
-category__event_type_Freezing Fog,-0.8855620174479346
-category__event_type_region_Wildfire / Midwest,0.8648343047101097
-category__event_type_region_Rip Current / South,-0.8527297795761138
-category__event_type_region_Strong Wind / South × magnitude,-0.8105751995568126
-category__event_type_region_Heavy Snow / Northeast,-0.8085426317439972
-category__event_type_region_Heavy Rain / Midwest,-0.8071649097172513
-category__event_type_region_Excessive Heat / Northeast,-0.7786862232762493
-category__event_type_region_Coastal Flood / West,0.7761147175394281
-category__event_type_region_Extreme Cold/Wind Chill / South,0.7509950605788204
-category__event_type_region_Debris Flow / West,0.7469197680504371
-category__event_type_region_Ice Storm / Northeast,0.7422192309753506
-category__event_type_region_Tornado / Northeast,0.7110502577277673
-category__event_type_region_Debris Flow / South,0.7104685600748468
-category__event_type_region_Blizzard / West,-0.6777561412430122
-category__event_type_region_Dust Storm / West,0.6454936131200107
-category__event_type_Extreme Cold/Wind Chill,-0.6445178926006996
-category__event_type_region_Coastal Flood / South,-0.6300669544839052
-category__event_type_Heavy Snow,-0.6195857657325983
-category__event_type_region_Flood / Northeast,0.6189078492657684
-category__region_South,0.6163628615897304
-category__event_type_region_Thunderstorm Wind / Midwest × magnitude,-0.6102624759763603
-category__event_type_Dense Smoke,-0.5521070030695117
-category__event_type_region_Winter Storm / Northeast,0.5162926990681403
-category__event_type_region_Flash Flood / South,-0.4945203313444348
-category__event_type_region_Heavy Snow / South,0.48943834673641784
-category__event_type_Blizzard,0.459048513276831
-category__region_West × magnitude,-0.4539949668328855
-category__event_type_region_Sleet / South,0.4537854216921382
-category__event_type_region_Ice Storm / West,-0.44688993847177144
-category__event_type_region_Tornado / West,-0.4419540476368841
-numeric__missingindicator_log_pop_county,0.43394716095090524
-category__event_type_region_Flash Flood / Northeast,0.42049526126126
-category__region_Northeast × magnitude,0.411212167608378
-category__event_type_region_Flood / South,-0.4100760169173154
-category__event_type_region_Sleet / Midwest,-0.3978190994263427
-category__event_type_region_Wildfire / West,0.3890973309361789
-category__event_type_region_Dense Fog / Northeast,0.3864652280607523
-category__event_type_region_Blizzard / Northeast,0.3785688711382975
-category__event_type_region_Coastal Flood / Northeast,0.36363413054115373
-category__event_type_Dust Storm,0.3408157868322326
-category__event_type_region_Astronomical Low Tide / South,-0.3304162301184857
-category__event_type_region_Dust Storm / South,-0.3301481486522171
-category__region_South × magnitude,0.3278807200028888
-numeric__duration_hours,0.3126152666694241
-category__event_type_region_Winter Weather / South,-0.3123732051966087
-category__event_type_region_High Wind / Midwest × magnitude,-0.30364477309319415
-category__event_type_region_Tornado / South,0.28404759719676276
-category__event_type_region_Storm Surge/Tide / Northeast,-0.2831931235476035
-category__event_type_region_Lightning / Midwest,0.27660842905174515
-category__event_type_region_Hail / West × magnitude,0.27023329287073244
-category__region_Midwest,0.2685858834061679
-category__event_type_region_Lake-Effect Snow / Northeast,0.268154719867235
-category__event_type_region_Flash Flood / West,0.24505379772475877
-category__event_type_Avalanche,-0.24495200860609467
-category__event_type_region_Thunderstorm Wind / West × magnitude,-0.24088654243531377
-category__event_type_region_Heavy Rain / Northeast,-0.2284715779795284
-category__event_type_Seiche,-0.21262920145193753
-category__event_type_region_Lightning / Northeast,-0.1918444720573222
-category__event_type_region_Tropical Storm / South,0.18892659003659273
-category__event_type_region_Dense Fog / West,0.1888893423794486
-category__event_type_region_Dense Smoke / West,-0.18220373727690353
-category__event_type_region_Ice Storm / Midwest,0.1753175338878075
-category__event_type_region_Winter Weather / Midwest,-0.1332497078287067
-category__event_type_region_Tornado / Midwest,0.11378817320687627
-category__event_type_region_Lightning / South,0.10672235002862125
-category__region_West,-0.10009759694305567
-numeric__log_pop_county,0.0972872886825075
-category__event_type_region_Funnel Cloud / Midwest,-0.09105939814823683
-category__season_autumn,0.08837749725863014
-category__season_spring,0.08644928602502004
-category__event_type_region_Strong Wind / West,0.08486605504936373
-category__event_type_region_Winter Storm / South,-0.07691561022459573
-category__event_type_Drought × magnitude,-0.06538366958854282
-category__event_type_region_Extreme Cold/Wind Chill / Northeast,-0.06161211021561794
-category__event_type_Winter Storm,-0.06092105696643019
-category__event_type_region_Freezing Fog / South,-0.05765032477212548
-category__event_type_region_Funnel Cloud / South,-0.051745787897118665
-numeric__begin_hour,-0.050154521748853556
-category__region_Northeast,-0.04559024041265823
-category__event_type_Volcanic Ashfall,-0.042121642005637706
-category__event_type_region_Volcanic Ashfall / West,-0.042121642005637706
-numeric__log_pop_state,0.03199346371051864
-category__event_type_region_Dust Storm / Midwest,0.026853894100511207
-category__event_type_region_High Wind / Northeast × magnitude,0.023759617358085128
-category__season_winter,-0.009633944582504803
-category__season_summer,0.0018024121568268768
+category__event_type_region_Hurricane (Typhoon) / South,3.17265535541657
+category__event_type_region_Cold/Wind Chill / Midwest,-2.908548900935407
+category__event_type_Tornado,2.869758680272077
+category__event_type_region_Frost/Freeze / West,2.7154194245716807
+category__event_type_region_Storm Surge/Tide / South,2.522231117904475
+category__event_type_Rip Current,-2.390748263066213
+category__event_type_Lightning,2.341360903702641
+category__event_type_Frost/Freeze,-2.3322498821368174
+category__event_type_Strong Wind × magnitude,-2.317457608082431
+category__event_type_region_Lakeshore Flood / Northeast,2.2734321111003406
+category__event_type_Astronomical Low Tide,-2.2300287986215945
+category__event_type_region_Heavy Rain / West,2.210875839108527
+category__event_type_High Wind × magnitude,-2.156960065187289
+category__event_type_region_High Wind / West,-2.1401184490620757
+category__event_type_region_High Surf / West,-2.1036458652506624
+category__event_type_Flash Flood,2.0387832757684103
+category__event_type_region_Heat / South,-1.998056651887652
+category__event_type_region_High Wind / South,-1.9967094805404164
+category__event_type_region_Dense Fog / Midwest,-1.9771412022706398
+category__event_type_Winter Weather,-1.9636221672284864
+category__event_type_region_Drought / West,-1.8980071019814593
+category__event_type_Tropical Storm,1.8566861123545593
+category__event_type_region_Excessive Heat / South,-1.8059078941254365
+category__event_type_Excessive Heat,-1.7762843109001338
+category__event_type_region_Strong Wind / South,-1.7754276165161604
+category__event_type_region_Frost/Freeze / South,-1.77035797822598
+category__event_type_region_Frost/Freeze / Midwest,-1.760723510493307
+category__event_type_region_Cold/Wind Chill / South,1.7497207631856657
+category__event_type_region_Dense Fog / South,-1.7427497594056813
+category__event_type_region_Thunderstorm Wind / South,-1.731808301972994
+category__event_type_Ice Storm,1.7123465108315994
+category__event_type_Flood,1.6662269137573769
+category__event_type_Tsunami,1.5882749835840386
+category__event_type_Debris Flow,1.5639092721770722
+category__event_type_region_Winter Storm / West,-1.5581539599171632
+category__event_type_region_Thunderstorm Wind / Northeast,-1.5399088510546226
+category__event_type_region_Wildfire / Northeast,-1.4524079608326577
+category__event_type_region_High Wind / Midwest,-1.449288419824492
+category__event_type_region_Blizzard / South,1.414363869393778
+category__event_type_Lake-Effect Snow,1.4046637925869099
+category__event_type_Lakeshore Flood,1.398018670734356
+category__event_type_region_Thunderstorm Wind / Midwest,-1.32763897583549
+category__event_type_Coastal Flood,1.326966137810561
+category__event_type_region_High Surf / Northeast,1.283306642799638
+category__event_type_region_Extreme Cold/Wind Chill / Midwest,-1.2708166655917594
+category__event_type_Wildfire,1.2614025758240948
+category__event_type_Hurricane (Typhoon),1.2491946347974765
+category__event_type_region_Strong Wind / Northeast,-1.235801654764415
+category__event_type_Cold/Wind Chill,-1.2129001433307507
+category__event_type_region_Tropical Depression / South,1.1998265118235247
+category__event_type_Tropical Depression,1.1998265118235247
+category__event_type_region_Excessive Heat / Midwest,1.179960412204774
+category__event_type_region_Heavy Snow / West,-1.1744860543642441
+category__event_type_region_High Wind / South × magnitude,-1.159208857949339
+category__event_type_region_Tropical Storm / Northeast,1.1459305458542666
+category__event_type_region_Strong Wind / West × magnitude,-1.093585184168333
+category__event_type_region_Flood / West,1.0473694749517906
+category__event_type_Dense Fog,-1.0337537608640401
+category__event_type_region_Drought / South,-1.0084212461513364
+category__event_type_region_Drought / Midwest,0.9650514952448945
+category__event_type_Heavy Rain,-0.9464206827560242
+category__region_Midwest × magnitude,0.9085829894810077
+category__event_type_Thunderstorm Wind × magnitude,-0.8990587002182989
+category__event_type_Freezing Fog,-0.8855620174479354
+category__event_type_region_Wildfire / Midwest,0.8648343047101081
+category__event_type_region_Rip Current / South,-0.8527297795759189
+category__event_type_region_Strong Wind / South × magnitude,-0.8105751995567373
+category__event_type_region_Heavy Snow / Northeast,-0.8085426317439799
+category__event_type_region_Heavy Rain / Midwest,-0.8071649097173288
+category__event_type_region_Excessive Heat / Northeast,-0.7786862232762326
+category__event_type_region_Coastal Flood / West,0.7761147175392998
+category__event_type_region_Extreme Cold/Wind Chill / South,0.7509950605789736
+category__event_type_region_Debris Flow / West,0.7469197680501947
+category__event_type_region_Ice Storm / Northeast,0.7422192309753597
+category__event_type_region_Tornado / Northeast,0.7110502577276326
+category__event_type_region_Debris Flow / South,0.7104685600745909
+category__event_type_region_Blizzard / West,-0.677756141243028
+category__event_type_region_Dust Storm / West,0.6454936131201316
+category__event_type_Extreme Cold/Wind Chill,-0.6445178926006778
+category__event_type_region_Coastal Flood / South,-0.6300669544840377
+category__event_type_Heavy Snow,-0.6195857657325733
+category__event_type_region_Flood / Northeast,0.6189078492657861
+category__region_South,0.6163628615898322
+category__event_type_region_Thunderstorm Wind / Midwest × magnitude,-0.6102624759764125
+category__event_type_Dense Smoke,-0.5521070030695153
+category__event_type_region_Winter Storm / Northeast,0.5162926990681616
+category__event_type_region_Flash Flood / South,-0.4945203313444339
+category__event_type_region_Heavy Snow / South,0.4894383467364219
+category__event_type_Blizzard,0.45904851327686336
+category__region_West × magnitude,-0.45399496683299867
+category__event_type_region_Sleet / South,0.4537854216921322
+category__event_type_region_Ice Storm / West,-0.4468899384720561
+category__event_type_region_Tornado / West,-0.4419540476370399
+numeric__missingindicator_log_pop_county,0.43394716095087366
+category__event_type_region_Flash Flood / Northeast,0.42049526126127645
+category__region_Northeast × magnitude,0.41121216760820123
+category__event_type_region_Flood / South,-0.41007601691731377
+category__event_type_region_Sleet / Midwest,-0.3978190994263423
+category__event_type_region_Wildfire / West,0.38909733093617876
+category__event_type_region_Dense Fog / Northeast,0.3864652280607558
+category__event_type_region_Blizzard / Northeast,0.3785688711383148
+category__event_type_region_Coastal Flood / Northeast,0.36363413054103805
+category__event_type_Dust Storm,0.34081578683214336
+category__event_type_region_Astronomical Low Tide / South,-0.33041623011849947
+category__event_type_region_Dust Storm / South,-0.3301481486521133
+category__region_South × magnitude,0.32788072000273877
+numeric__duration_hours,0.3126152666694211
+category__event_type_region_Winter Weather / South,-0.3123732051966277
+category__event_type_region_High Wind / Midwest × magnitude,-0.3036447730932088
+category__event_type_region_Tornado / South,0.2840475971966133
+category__event_type_region_Storm Surge/Tide / Northeast,-0.2831931235475753
+category__event_type_region_Lightning / Midwest,0.2766084290517502
+category__event_type_region_Hail / West × magnitude,0.2702332928706327
+category__region_Midwest,0.268585883406253
+category__event_type_region_Lake-Effect Snow / Northeast,0.26815471986723
+category__event_type_region_Flash Flood / West,0.24505379772475408
+category__event_type_Avalanche,-0.2449520086060517
+category__event_type_region_Thunderstorm Wind / West × magnitude,-0.24088654243534174
+category__event_type_region_Heavy Rain / Northeast,-0.228471577979643
+category__event_type_Seiche,-0.2126292014519351
+category__event_type_region_Lightning / Northeast,-0.1918444720573036
+category__event_type_region_Tropical Storm / South,0.18892659003645823
+category__event_type_region_Dense Fog / West,0.1888893423794698
+category__event_type_region_Dense Smoke / West,-0.18220373727687406
+category__event_type_region_Ice Storm / Midwest,0.17531753388779636
+category__event_type_region_Winter Weather / Midwest,-0.1332497078287268
+category__event_type_region_Tornado / Midwest,0.1137881732067245
+category__event_type_region_Lightning / South,0.1067223500286278
+category__region_West,-0.1000975969429638
+numeric__log_pop_county,0.09728728868250718
+category__event_type_region_Funnel Cloud / Midwest,-0.09105939814824715
+category__season_autumn,0.08837749725876563
+category__season_spring,0.0864492860251556
+category__event_type_region_Strong Wind / West,0.0848660550488534
+category__event_type_region_Winter Storm / South,-0.07691561022459084
+category__event_type_Drought × magnitude,-0.06538366958849046
+category__event_type_region_Extreme Cold/Wind Chill / Northeast,-0.061612110215627125
+category__event_type_Winter Storm,-0.06092105696640142
+category__event_type_region_Freezing Fog / South,-0.057650324772120044
+category__event_type_region_Funnel Cloud / South,-0.051745787897153846
+numeric__begin_hour,-0.05015452174885367
+category__region_Northeast,-0.0455902404125597
+category__event_type_Volcanic Ashfall,-0.04212164200561652
+category__event_type_region_Volcanic Ashfall / West,-0.04212164200561652
+numeric__log_pop_state,0.03199346371051803
+category__event_type_region_Dust Storm / Midwest,0.026853894100601752
+category__event_type_region_High Wind / Northeast × magnitude,0.023759617358151026
+category__season_winter,-0.009633944582367113
+category__season_summer,0.0018024121569628938
