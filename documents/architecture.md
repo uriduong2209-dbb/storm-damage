@@ -1,21 +1,21 @@
-# 架构概览
+# Architecture overview
 
-项目使用一组按顺序执行的 Python 脚本，从 NOAA 等公开数据生成风暴事件评分，供应急核查优先级的回顾性评估使用。
+The project is a set of Python scripts run in order. They turn public NOAA, Census and FRED data into storm-event risk scores and evaluate how well those scores would have prioritised damage inspections.
 
-## 技术栈
+## Tools
 
-| 技术 | 用途 |
+| Tool | Use |
 |---|---|
-| Python、requests | 下载与运行分析脚本 |
-| pandas、PyArrow | 清洗数据、连接人口表、读写 Parquet |
-| NumPy、SciPy | 数值计算和稀疏特征矩阵 |
-| scikit-learn | 特征预处理、模型训练和指标计算 |
-| Matplotlib | 探索性分析图表 |
-| Base R | 从评估 CSV 生成模型调参比较图 |
+| Python, requests | Download data and run the analysis scripts |
+| pandas, PyArrow | Clean data, join population tables, read and write Parquet |
+| NumPy, SciPy | Numerical work and sparse feature matrices |
+| scikit-learn | Feature preprocessing, model training and metrics |
+| Matplotlib | EDA and evaluation figures |
+| LaTeX | The report |
+| Node.js, pptxgenjs | The slides |
+| Base R (optional) | Tuning comparison charts from the evaluation CSVs |
 
-## 运行时架构
-
-下面是运行各脚本时的数据流。
+## Data flow
 
 ```text
 NOAA / Census / FRED
@@ -28,21 +28,26 @@ NOAA / Census / FRED
         |
    events.parquet
         |
-        +-- 02_eda.py ----------> EDA 图表
-        +-- 03_baseline.py -----> 基线评分
-        +-- 04_lasso.py --------> Lasso 评分和系数
-        +-- 05_random_forest.py -> 森林评分和 CART 规则
+        +-- 02_eda.py ----------> EDA figures and tables
+        +-- 03_baseline.py -----> baseline scores
+        +-- 04_lasso.py --------> Lasso scores and coefficients
+        +-- 05_random_forest.py -> forest scores and CART rules
+                |
+          06_evaluate.py -------> final results, intervals, calibration, figures
+                |
+        +-- report/build-report.py -> report PDF
+        +-- slides/build-slides.js -> slides PPTX and PDF
 
-基线结果 CSV + 模型调参 CSV -> Rscript/plot-model-results.R -> 调参图
+baseline results CSV + tuning CSVs -> Rscript/plot-model-results.R -> tuning charts
 ```
 
-## 核心设计模式
+## Design principles
 
-- **分阶段产物**。每个分析阶段以文件为输入和输出，后续阶段按事件 ID 对齐结果。
-- **共享指标和预处理**。模型复用训练、调参与评分逻辑，基线和调参复用排序指标。
-- **按时间隔离**。编码、填补和模型在训练数据上拟合，验证集用于选参，测试集用于交接评分。
+- **Stages linked by files.** Each stage reads and writes files; later stages align results by event ID.
+- **Shared metrics and preprocessing.** All models reuse the same training, tuning and scoring code, and the same ranking metrics as the baseline.
+- **Separated by time.** Encoders, imputation and models are fitted on training years only; tune years choose settings; test years are scored once.
 
-## 验收清单
+## Checklist
 
-- [ ] 从清洗后的事件表复现两种模型的调参结果和评分。
-- [ ] 将各方法的评分按事件 ID 对齐后完成最终评估。
+- [ ] Reproduce both models' tuning results and scores from the cleaned event table.
+- [ ] Align every method's scores by event ID and run the final evaluation.

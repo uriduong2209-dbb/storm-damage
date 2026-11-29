@@ -79,7 +79,7 @@ for i, s in enumerate(["zero", "missing", "positive"]):
         ax.plot(status.index, status[s] * 100, color=C[i], marker="o", markersize=4, label=s)
 ax.set_ylabel("Share of events (%)")
 ax.set_title("Damage recorded as zero, missing or positive, by year", loc="left", fontsize=9)
-ax.legend(loc="upper left", ncol=3)
+ax.legend(loc="center left", ncol=3)
 save(fig, "damage_status_by_year")
 
 miss_type = (ev.groupby("event_type")["damage_status"]

@@ -9,8 +9,26 @@ __pycache__/
 venv/
 .ipynb_checkpoints/
 
+# Node (slides/build-slides.js)
+node_modules/
+package-lock.json
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# Office and LibreOffice temporary / lock files
+~$*
+.~lock.*#
+
+# Scratch outputs
+figures/examples.txt
+*.tmp
+
 # OS / editor
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+/tectonic
