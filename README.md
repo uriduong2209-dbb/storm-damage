@@ -6,7 +6,9 @@
 (type, magnitude, timing, duration, location) prioritise events whose property damage reaches
 US$100,000 (2024 dollars), among US events from 2010 to 2024?
 
-## Team
+The current presenters are Duong Hue Linh, Zhang Yakun and Nguyen Le Quynh Nhu. See the [presentation schedule](slides/README.md).
+
+## Team roles
 | Member | Role |
 |---|---|
 | Duong Hue Linh | Data download, cleaning, joins, data dictionary; EDA, missingness and leakage checks; baseline |
@@ -18,10 +20,18 @@ US$100,000 (2024 dollars), among US events from 2010 to 2024?
 pip install -r requirements.txt
 python get_data.py                 # downloads raw files into data_raw/
 python analysis/01_clean.py        # builds data_processed/events.parquet
-
+python analysis/02_eda.py
+python analysis/03_baseline.py
+python analysis/04_lasso.py
+python analysis/05_random_forest.py
+python analysis/06_evaluate.py
+python report/build-report.py
+python slides/build-slides.py
 ```
 
 ## Layout
+
+See [project documentation](documents/README.md) for the model design and prediction files.
 ```
 get_data.py        download NOAA Storm Events, Census population, CPI-U
 data_raw/          raw downloads (not committed; recreate with get_data.py)
