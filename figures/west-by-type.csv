@@ -1,0 +1,115 @@
+group,events,positive,shortlist,found,model
+Astronomical Low Tide,2,1.0,0,0.0,baseline
+Avalanche,98,2.0,0,0.0,baseline
+Blizzard,300,4.0,0,0.0,baseline
+Coastal Flood,38,0.0,38,0.0,baseline
+Cold/Wind Chill,169,0.0,0,0.0,baseline
+Debris Flow,333,11.0,333,11.0,baseline
+Dense Fog,659,6.0,0,0.0,baseline
+Dense Smoke,3,0.0,0,0.0,baseline
+Drought,1931,0.0,0,0.0,baseline
+Dust Devil,13,1.0,0,0.0,baseline
+Dust Storm,263,5.0,0,0.0,baseline
+Excessive Heat,1372,0.0,0,0.0,baseline
+Extreme Cold/Wind Chill,255,0.0,0,0.0,baseline
+Flash Flood,1991,129.0,281,23.0,baseline
+Flood,1949,67.0,0,0.0,baseline
+Freezing Fog,10,0.0,0,0.0,baseline
+Frost/Freeze,599,0.0,0,0.0,baseline
+Funnel Cloud,136,0.0,0,0.0,baseline
+Hail,1487,10.0,0,0.0,baseline
+Heat,888,0.0,0,0.0,baseline
+Heavy Rain,857,4.0,0,0.0,baseline
+Heavy Snow,3612,8.0,0,0.0,baseline
+High Surf,536,1.0,0,0.0,baseline
+High Wind,5849,30.0,0,0.0,baseline
+Ice Storm,58,3.0,58,3.0,baseline
+Lightning,61,6.0,61,6.0,baseline
+Rip Current,6,0.0,0,0.0,baseline
+Sneakerwave,26,0.0,26,0.0,baseline
+Storm Surge/Tide,3,0.0,3,0.0,baseline
+Strong Wind,420,4.0,0,0.0,baseline
+Thunderstorm Wind,3432,55.0,0,0.0,baseline
+Tornado,219,6.0,219,6.0,baseline
+Tropical Storm,17,0.0,17,0.0,baseline
+Tsunami,7,2.0,0,0.0,baseline
+Volcanic Ashfall,8,0.0,0,0.0,baseline
+Wildfire,542,179.0,542,179.0,baseline
+Winter Storm,1607,16.0,0,0.0,baseline
+Winter Weather,1800,12.0,0,0.0,baseline
+Astronomical Low Tide,2,1.0,0,0.0,lasso
+Avalanche,98,2.0,0,0.0,lasso
+Blizzard,300,4.0,0,0.0,lasso
+Coastal Flood,38,0.0,0,0.0,lasso
+Cold/Wind Chill,169,0.0,0,0.0,lasso
+Debris Flow,333,11.0,0,0.0,lasso
+Dense Fog,659,6.0,0,0.0,lasso
+Dense Smoke,3,0.0,0,0.0,lasso
+Drought,1931,0.0,0,0.0,lasso
+Dust Devil,13,1.0,0,0.0,lasso
+Dust Storm,263,5.0,0,0.0,lasso
+Excessive Heat,1372,0.0,0,0.0,lasso
+Extreme Cold/Wind Chill,255,0.0,0,0.0,lasso
+Flash Flood,1991,129.0,0,0.0,lasso
+Flood,1949,67.0,27,6.0,lasso
+Freezing Fog,10,0.0,0,0.0,lasso
+Frost/Freeze,599,0.0,0,0.0,lasso
+Funnel Cloud,136,0.0,0,0.0,lasso
+Hail,1487,10.0,5,0.0,lasso
+Heat,888,0.0,0,0.0,lasso
+Heavy Rain,857,4.0,0,0.0,lasso
+Heavy Snow,3612,8.0,0,0.0,lasso
+High Surf,536,1.0,0,0.0,lasso
+High Wind,5849,30.0,769,5.0,lasso
+Ice Storm,58,3.0,58,3.0,lasso
+Lightning,61,6.0,31,2.0,lasso
+Rip Current,6,0.0,0,0.0,lasso
+Sneakerwave,26,0.0,0,0.0,lasso
+Storm Surge/Tide,3,0.0,3,0.0,lasso
+Strong Wind,420,4.0,0,0.0,lasso
+Thunderstorm Wind,3432,55.0,107,12.0,lasso
+Tornado,219,6.0,218,6.0,lasso
+Tropical Storm,17,0.0,17,0.0,lasso
+Tsunami,7,2.0,0,0.0,lasso
+Volcanic Ashfall,8,0.0,0,0.0,lasso
+Wildfire,542,179.0,343,132.0,lasso
+Winter Storm,1607,16.0,0,0.0,lasso
+Winter Weather,1800,12.0,0,0.0,lasso
+Astronomical Low Tide,2,1.0,0,0.0,random_forest
+Avalanche,98,2.0,0,0.0,random_forest
+Blizzard,300,4.0,0,0.0,random_forest
+Coastal Flood,38,0.0,6,0.0,random_forest
+Cold/Wind Chill,169,0.0,0,0.0,random_forest
+Debris Flow,333,11.0,0,0.0,random_forest
+Dense Fog,659,6.0,0,0.0,random_forest
+Dense Smoke,3,0.0,0,0.0,random_forest
+Drought,1931,0.0,0,0.0,random_forest
+Dust Devil,13,1.0,0,0.0,random_forest
+Dust Storm,263,5.0,0,0.0,random_forest
+Excessive Heat,1372,0.0,0,0.0,random_forest
+Extreme Cold/Wind Chill,255,0.0,0,0.0,random_forest
+Flash Flood,1991,129.0,192,33.0,random_forest
+Flood,1949,67.0,174,21.0,random_forest
+Freezing Fog,10,0.0,0,0.0,random_forest
+Frost/Freeze,599,0.0,0,0.0,random_forest
+Funnel Cloud,136,0.0,0,0.0,random_forest
+Hail,1487,10.0,66,4.0,random_forest
+Heat,888,0.0,0,0.0,random_forest
+Heavy Rain,857,4.0,0,0.0,random_forest
+Heavy Snow,3612,8.0,0,0.0,random_forest
+High Surf,536,1.0,0,0.0,random_forest
+High Wind,5849,30.0,325,4.0,random_forest
+Ice Storm,58,3.0,26,1.0,random_forest
+Lightning,61,6.0,37,3.0,random_forest
+Rip Current,6,0.0,0,0.0,random_forest
+Sneakerwave,26,0.0,0,0.0,random_forest
+Storm Surge/Tide,3,0.0,3,0.0,random_forest
+Strong Wind,420,4.0,0,0.0,random_forest
+Thunderstorm Wind,3432,55.0,287,29.0,random_forest
+Tornado,219,6.0,141,6.0,random_forest
+Tropical Storm,17,0.0,17,0.0,random_forest
+Tsunami,7,2.0,0,0.0,random_forest
+Volcanic Ashfall,8,0.0,0,0.0,random_forest
+Wildfire,542,179.0,304,107.0,random_forest
+Winter Storm,1607,16.0,0,0.0,random_forest
+Winter Weather,1800,12.0,0,0.0,random_forest

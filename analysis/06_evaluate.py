@@ -12,7 +12,7 @@ OUT = ROOT / "figures"
 DATA = ROOT / "data_processed"
 events = pd.read_parquet(DATA / "events.parquet")
 scores = {m: pd.read_parquet(DATA / f"{m}_scores.parquet") for m in ("lasso", "random_forest")}
-rows, groups, calibration = [], [], []
+rows, groups, calibration, west_types = [], [], [], []
 for case in ("main", "west_holdout", "with_ef", "missing_as_zero"):
     eligible = events if case == "missing_as_zero" else events.dropna(subset=["high_damage"])
     train = eligible.loc[eligible.split == "train"]
@@ -73,10 +73,19 @@ for case in ("main", "west_holdout", "with_ef", "missing_as_zero"):
             band = pd.cut(prob,[-.001,.01,.025,.05,.1,.2,.4,1],include_lowest=True)
             tab = diag.groupby(band,observed=True).agg(events=("label","size"),observed=("label","mean"),predicted=("prob","mean"))
             calibration.append(tab.rename_axis("band").reset_index().assign(model=model))
+        if case == "west_holdout":
+            # Which hazards each method reaches in the held-out West (same shortlist as hits above).
+            chosen = np.zeros(len(y),dtype=bool)
+            chosen[order[:k]] = True
+            tab = (test.assign(label=y,chosen=chosen,found=chosen*y)
+                   .groupby("event_type").agg(events=("label","size"),positive=("label","sum"),
+                                               shortlist=("chosen","sum"),found=("found","sum")))
+            west_types.append(tab.rename_axis("group").reset_index().assign(model=model))
     print(case,flush=True)
 pd.DataFrame(rows).to_csv(OUT/"final-results.csv",index=False)
 pd.concat(groups).to_csv(OUT/"final-subgroups.csv",index=False)
 pd.concat(calibration).to_csv(OUT/"final-calibration.csv",index=False)
+pd.concat(west_types).to_csv(OUT/"west-by-type.csv",index=False)
 
 # Render the figures used by the report and presentation.
 import matplotlib
@@ -101,8 +110,8 @@ for case in ("main", "west_holdout"):
 fig, ax = plt.subplots(figsize=(7.7,3.1),layout="constrained")
 for (model,tab),name,color in zip(pd.concat(calibration).groupby("model",sort=False),names,colors):
     ax.plot(tab.predicted,tab.observed,"o-",label=name,color=color)
-ax.plot([0,.55],[0,.55],"--",color="#999999",label="Perfect calibration")
-ax.set(xlabel="Mean predicted probability",ylabel="Observed high-loss rate",xlim=(0,.56),ylim=(0,.56))
+ax.plot([0,.8],[0,.8],"--",color="#999999",label="Perfect calibration")
+ax.set(xlabel="Mean predicted probability",ylabel="Observed high-loss rate",xlim=(0,.8),ylim=(0,.8))
 ax.legend(frameon=False,fontsize=9)
 fig.savefig(OUT/"test-calibration.png",dpi=180)
 plt.close(fig)

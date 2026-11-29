@@ -1,55 +1,55 @@
-# 模型训练与调参
+# Model training and tuning
 
-本文说明如何复现获批提案的 Lasso、随机森林和 CART，以及如何将预测交给最终评估。
+How to reproduce the Lasso, random forest and CART from the approved proposal, and how their predictions are passed to the final evaluation.
 
-## 训练设计
+## Training design
 
-以单次风暴结束为回顾性评估的时间锚点。特征包括类型、地区、季节、开始小时、持续时长、强度和县州人口。历史强度和人口版本的当时可用性仍需在解释实际部署时说明。
+Each event is scored as if just after the storm ended (a retrospective check). Features: event type, region, season, start hour, duration, magnitude, and county and state population. Whether magnitude and population would be available at the time in a real deployment still needs to be stated when interpreting results.
 
-| 模型 | 特征与调参 |
+| Model | Features and tuning |
 |---|---|
-| Lasso 逻辑回归 | 数值特征填补后标准化，加入事件类型与地区的组合，以及强度与这些类别的交互。使用 SAGA 求解，比较 `C` 为 0.001、0.01、0.1、1.0。 |
-| 随机森林 | 使用 100 棵树，比较最大深度与最小叶节点样本数组合 (12, 50)、(18, 25)、(24, 10)。 |
-| CART | 用主分析训练数据拟合深度为 3 的单棵树，输出易读规则。 |
+| Lasso logistic regression | Numeric features imputed then standardised; adds event-type-by-region combinations and magnitude interactions with these categories. SAGA solver; compares `C` = 0.001, 0.01, 0.1, 1.0. |
+| Random forest | 100 trees; compares (maximum depth, minimum leaf size) = (12, 50), (18, 25), (24, 10). |
+| CART | One depth-3 tree fitted on the main training data, giving readable rules. |
 
-所有模型单独用 2010–2019 年拟合。候选参数按 2020–2021 年的**前 5% 召回率**选出，并列时使用**平均精确率**。2022–2024 年的记录用于生成测试评分。缺失数值用训练集的中位数填补，并加入训练中出现过的缺失标记。主分析与西部留出分别选参。
+All models are fitted on 2010–2019 only. Settings are chosen by **recall in the top 5%** on 2020–2021, with **average precision** breaking ties. The 2022–2024 records produce the test scores. Missing numbers are filled with training medians, with missing-value indicators seen in training. The main analysis and the West hold-out choose their settings separately; for the West hold-out, region features are dropped because the region is unseen.
 
-## 评分场景
+## Scenarios
 
-| 场景 | 训练与评分口径 |
+| Scenario | Training and scoring |
 |---|---|
-| `main` | 损失已知，排除 EF 等级和龙卷风路径尺寸 |
-| `west_holdout` | 损失已知，西部完全排除在拟合和调参之外，只导出西部评分 |
-| `with_ef` | 沿用主分析超参数，纳入 EF 后重训，用于估计潜在泄漏的影响 |
-| `missing_as_zero` | 沿用主分析超参数，将缺失标签视为零后重训 |
+| `main` | Known damage; EF rating and tornado path size excluded |
+| `west_holdout` | Known damage; the West left out of fitting and tuning; only Western events are scored |
+| `with_ef` | Main settings, refitted with the EF rating, to measure possible leakage |
+| `missing_as_zero` | Main settings, refitted with missing damage counted as $0 |
 
-## 运行与输出
+## Run and outputs
 
-从项目根目录运行两个入口脚本。
+From the project root:
 
-```powershell
-.\.venv\Scripts\python.exe analysis/04_lasso.py
-.\.venv\Scripts\python.exe analysis/05_random_forest.py
+```bash
+python analysis/04_lasso.py
+python analysis/05_random_forest.py
 ```
 
-| 输出 | 用途 |
+| Output | Use |
 |---|---|
-| `data_processed/lasso_scores.parquet` 和 `data_processed/random_forest_scores.parquet` | 按 `scenario` 和 `event_id` 对齐两种模型。另有 `split`、`region` 和 `score`，包含调参和测试行。 |
-| `figures/lasso_tuning.csv` 和 `figures/random_forest_tuning.csv` | 每组参数的调参指标及是否入选 |
-| `figures/lasso_coefficients.csv` | 主分析中非零的 Lasso 系数 |
-| `figures/cart_rules.txt` | 用于报告解释的浅层决策规则。每个叶节点的两个计数分别对应低损失和高损失事件。 |
+| `data_processed/lasso_scores.parquet` and `data_processed/random_forest_scores.parquet` | Both models aligned by `scenario` and `event_id`, with `split`, `region` and `score`, for tune and test rows |
+| `figures/lasso_tuning.csv` and `figures/random_forest_tuning.csv` | Tuning metrics for each setting and which one was selected |
+| `figures/lasso_coefficients.csv` | Non-zero Lasso coefficients in the main analysis |
+| `figures/cart_rules.txt` | Shallow decision rules for the report; each leaf's two counts are low- and high-damage events |
 
-## 用 R 生成调参图
+## Tuning charts in R (optional)
 
-从项目根目录运行 `Rscript Rscript/plot-model-results.R`。脚本使用 **Base R**，读取基线和两种模型的现有 CSV，无需额外 R 包。
+From the project root run `Rscript Rscript/plot-model-results.R`. It uses **base R** only and reads the existing baseline and model CSVs.
 
-| 图表 | 用途 |
+| Chart | Use |
 |---|---|
-| `figures/model-tuning-comparison.png` | 在 2020–2021 年主要调参样本中，比较基线、Lasso 和随机森林的前 5% 召回率、平均精确率和前 5% 精确率。 |
-| `figures/model-tuning-candidates.png` | 展示各候选参数的前 5% 召回率，标出选中参数和基线水平。 |
+| `figures/model-tuning-comparison.png` | Compares the baseline, Lasso and forest on 2020–2021: recall in the top 5%, average precision, precision in the top 5% |
+| `figures/model-tuning-candidates.png` | Recall in the top 5% for every candidate setting, marking the chosen one and the baseline level |
 
-## 交接验收
+## Hand-over checks
 
-- [x] 两个模型同一场景的事件 ID 一致，评分在 0 到 1 之间。
-- [x] 西部场景的评分只包含西部事件。
-- [x] 最终评估按场景从事件表读取标签，并在对应样本上构建基线比较。
+- [x] Both models have the same event IDs within each scenario, and scores lie between 0 and 1.
+- [x] West hold-out scores cover Western events only.
+- [x] The final evaluation reads labels from the event table for each scenario and builds the baseline comparison on the same rows.
