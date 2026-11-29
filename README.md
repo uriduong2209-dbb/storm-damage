@@ -8,11 +8,10 @@ US$100,000 (2024 dollars), among US events from 2010 to 2024?
 
 The current presenters are Duong Hue Linh, Zhang Yakun and Nguyen Le Quynh Nhu. See the [presentation schedule](slides/README.md).
 
-## Team roles in the approved proposal
+## Team roles
 | Member | Role |
 |---|---|
-| Nguyen Phuoc Hao | Data download, cleaning, joins, data dictionary |
-| Duong Hue Linh | EDA, missingness and leakage checks, baseline |
+| Duong Hue Linh | Data download, cleaning, joins, data dictionary; EDA, missingness and leakage checks; baseline |
 | Zhang Yakun | Lasso logistic regression, random forest, tuning |
 | Nguyen Le Quynh Nhu | Evaluation, uncertainty, figures, report |
 
