@@ -88,7 +88,7 @@ macros = {
     "Extra": num(f["hits"] - b["hits"]), "Gain": f"{100 * (f['recall_top5'] - b['recall_top5']):.1f}",
     "GainLo": f"{100 * f['recall_top5_gain_lo']:.1f}", "GainHi": f"{100 * f['recall_top5_gain_hi']:.1f}",
     "APGain": f"{f['pr_auc'] - b['pr_auc']:.3f}", "APGainLo": f"{f['pr_auc_gain_lo']:.3f}", "APGainHi": f"{f['pr_auc_gain_hi']:.3f}",
-    "LGainLo": f"{100 * l['recall_top5_gain_lo']:.1f}", "LGainHi": f"{100 * l['recall_top5_gain_hi']:.1f}",
+    "LGainLo": f"{100 * l['recall_top5_gain_lo']:.1f}", "LGainHi": f"{100 * l['recall_top5_gain_hi']:.1f}", "LGain": f"{100 * (l['recall_top5'] - b['recall_top5']):.1f}",
     "FPrecision": pct(f["precision_top5"]), "RandomOneIn": f"{1 / f['prevalence']:.0f}",
     "Nmissed": num(f["positives"] - f["hits"]),
     "TorVisits": num(SUB["Tornado"]["shortlist"]),
@@ -115,7 +115,7 @@ macros = {
 
 # ---------------------------------------------------------------- tables
 rows = []
-for name, r in (("Storm-type baseline", b), ("Lasso", l), ("Random forest", f)):
+for name, r in (("Event-type baseline", b), ("Lasso logistic", l), ("Random forest", f)):
     rows.append(f"{name} & {num(r['hits'])} & {pct(r['recall_top5'])} [{pct(r['recall_top5_lo'])}, {pct(r['recall_top5_hi'])}] "
                 f"& {pct(r['precision_top5'])} & {r['pr_auc']:.3f} [{r['pr_auc_lo']:.3f}, {r['pr_auc_hi']:.3f}] & {r['brier']:.4f} \\\\")
 (GEN / "table-results.tex").write_text("\n".join(rows) + "\n", encoding="utf8")

@@ -24,7 +24,7 @@
 \emergencystretch=2em
 \sloppy % long file paths in \texttt cannot hyphenate
 
-\title{\vspace{-12mm}\textbf{Which storm reports should damage inspectors visit first?}}
+\title{\vspace{-12mm}\textbf{Which storm reports should inspectors visit first?}}
 \author{Duong Hue Linh (1011370), Zhang Yakun (1011371), Nguyen Le Quynh Nhu (1011367)\\[2pt]
   \small 42.510 Statistical Learning for Data Science \quad Cohort LS02, Team 1}
 \date{\vspace{-4mm}}
@@ -37,7 +37,7 @@
 \noindent After severe weather, emergency managers can inspect only a small share of damage reports. We asked whether
 basic facts in a US storm report (type, place, timing, duration, strength and local population) can rank reports so
 that inspectors reach events with at least US\$100,000 of property damage (2024 dollars) first. We built a table of
-\Nkept{} NOAA storm events from 2010--2024, adjusted losses for inflation, and compared a storm-type baseline with
+\Nkept{} NOAA storm events from 2010--2024, adjusted losses for inflation, and compared a event-type baseline with
 lasso logistic regression and a random forest, fitted on 2010--2019, tuned on 2020--2021 and tested once on
 2022--2024. With the same budget of \Nvisits{} visits (the top 5\%), the random forest reached \FHits{} of \Npos{}
 high-loss events (\FRecall), against \BHits{} (\BRecall) for the baseline: a gain of \Gain{} percentage points
@@ -59,9 +59,9 @@ when a report was first received.
 
 \section{Data curation}
 \textbf{Sources and licence.} Three public sources were retrieved by \texttt{get\_data.py} on 17 Nov 2026 without an
-account or key: the NOAA/NCEI Storm Events Database (15 annual ``details'' files, 2010--2024; exact file revisions are
+account or key: the NOAA/NCEI Storm Events Database~[1] (15 annual ``details'' files, 2010--2024; exact file revisions are
 logged in \texttt{data\_raw/ACCESS\_LOG.txt}), US Census county population estimates (2010--2019 and 2020--2024
-vintages), and the BLS consumer price index CPI-U (series CPIAUCSL) via FRED. NOAA, Census and BLS data are US
+vintages)~[2], and the BLS consumer price index CPI-U (series CPIAUCSL) via FRED~[3]. NOAA, Census and BLS data are US
 federal government works and are in the public domain; FRED's terms of use apply to its download service and ask
 users to cite the source. Raw files are not redistributed: \texttt{get\_data.py} re-creates them. The data contain no
 personal identifiers.
@@ -125,7 +125,7 @@ a small break in 2020.
 log county and state population. Medians, missing-value indicators, one-hot encoders and scaling are fitted on
 training rows only. Damage fields, narratives, deaths, injuries, EF rating and surveyed tornado dimensions are excluded.
 
-\textbf{Competing models.} \emph{Lasso logistic regression} (L1 penalty) adds event-type-by-region and magnitude
+\textbf{Competing models.} \emph{Lasso logistic regression} (L1 penalty; scikit-learn~[4]) adds event-type-by-region and magnitude
 interactions; the penalty keeps only the terms that help, which keeps the model interpretable. A \emph{random forest}
 (100 trees) captures nonlinear combinations; a depth-three decision tree gives a readable example (training tornadoes
 under 2 minutes: 8.7\% high loss; over 16 minutes: 59.9\%). Settings were chosen on 2020--2021 by recall in the top
@@ -161,7 +161,7 @@ Method & Found & Recall [95\% CI] & Precision & AP [95\% CI] & Brier \\
 
 The forest reached \Extra{} more high-loss events than the baseline: $+$\Gain{} percentage points of recall (paired
 95\% interval \GainLo{} to \GainHi) and $+$\APGain{} AP (\APGainLo{} to \APGainHi). The lasso also beat the
-baseline, by a smaller margin (\LGainLo{} to \LGainHi{} points). One forest visit in four found serious damage
+baseline, by a smaller margin: $+$\LGain{} points (\LGainLo{} to \LGainHi). One forest visit in four found serious damage
 (\FPrecision), against about one in \RandomOneIn{} at random.
 
 \begin{figure}[ht]
@@ -171,7 +171,7 @@ baseline, by a smaller margin (\LGainLo{} to \LGainHi{} points). One forest visi
 intervals.}\label{fig:main}
 \end{figure}
 
-\textbf{Where the ranking fails.} The forest missed \Nmissed{} high-loss events, concentrated in wind, hail and flood
+\textbf{Where the ranking fails.} The forest missed \Nmissed{} high-loss events, concentrated in wind, hail and flash-flood
 damage (Table~\ref{tab:hazards}); tornadoes take \TorVisits{} of the \Nvisits{} visits. A single national shortlist
 therefore serves hazards unevenly.
 
@@ -190,7 +190,7 @@ Event type & High-loss events & Found & Missed & Visits used \\
 \textbf{Calibration.} Forest probabilities run high overall: events rated 10--20\% averaged \CalPred{} predicted but
 \CalObs{} observed (\CalN{} events), consistent with the drift from 4.0\% high-loss events in training years to
 \Prev{} in test years (Figure~\ref{fig:cal}). Wildfires go the other way (\FirePred{} predicted, \FireObs{}
-observed). The ranking supports triage, but stated probabilities need local recalibration.
+observed). The lasso is least reliable at the top: its highest band predicts far more risk than occurs (Figure~\ref{fig:cal}). The ranking supports triage, but stated probabilities need local recalibration.
 
 \begin{figure}[ht]
 \centering
@@ -201,12 +201,12 @@ probability band. Points below the dashed line mean the model assigns more risk 
 
 \textbf{Transfer and sensitivity.} Table~\ref{tab:scenarios} repeats the comparison under alternative designs.
 Fitted without the West, the baseline reached \WBHits{} of \WPos{} Western high-loss events, the forest \WFHits{} and
-the lasso \WLHits; the forest-minus-baseline interval includes zero, so the national advantage did not transfer.
-Wildfires were \WFirePos{} of the \WPos{} Western high-loss events: the baseline shortlisted \WFireB{} of them and the
+the lasso \WLHits; the forest-minus-baseline interval includes zero, so the national advantage did not transfer. The lasso fell below both, likely because without region terms it relies on national type and magnitude patterns that fit the West poorly.
+Wildfires were \WFirePos{} of the \WPos{} Western high-loss events: the baseline reached \WFireB{} of them and the
 forest \WFireF, while the forest found \WOtherGain{} more events of other types (chiefly \WOtherTypes;
 \texttt{figures/west-by-type.csv}). Having learned wildfire risk mostly where wildfires are rare, the forest
 under-ranks them. Adding survey-based EF ratings raised forest recall only to \EFRecall{}, so excluding them costs
-little; counting missing damage as zero enlarges the pool and the budget, and the forest's lead is unchanged.
+little; counting missing damage as zero enlarges the pool and the budget, and the forest's lead is similar (Table~\ref{tab:scenarios}).
 
 \begin{table}[ht]
 \centering\small
@@ -222,17 +222,17 @@ Scenario & Visits & Baseline & Lasso & Forest & Forest $-$ baseline \\
 \end{table}
 
 \section{Discussion}
-\textbf{Answer.} Within limits, yes: using only facts available when a report is filed, a random forest reached about
-\FRecallR{} of high-loss events with 5\% of visits, against \BRecallR{} for a storm-type rule and about 5\% at
-random. The gain is real but about halfway between the baseline and a perfect ranking; the remaining gap reflects
-information the data do not contain, chiefly what property lay in the storm's path.
+\textbf{Answer.} Within limits, yes: using only facts recorded in the storm report (available by the end of the event), a random forest reached about
+\FRecallR{} of high-loss events with 5\% of visits, against \BRecallR{} for a event-type rule and about 5\% at
+random. The gain is real but closes only about a sixth of the gap to a perfect ranking, which would reach every high-loss
+event with these visits; missing exposure data, such as what property lay in the storm's path, is a likely reason.
 
-\textbf{Failures and fairness.} The ranking concentrates visits on tornadoes and under-serves hail, wind and flood
+\textbf{Failures and fairness.} The ranking concentrates visits on tornadoes and under-serves hail, wind and flash-flood
 damage, and it did not transfer to the West. Ranking by dollars favours expensive property, so priorities should be
 reviewed alongside vulnerability and safety, with human override. Damage records omit unreported events and differ
 across offices, so results describe reported events only.
 
-\textbf{Next step.} A local pilot that records when each report arrives; compares the forest with the storm-type rule
+\textbf{Next step.} A local pilot that records when each report arrives; compares the forest with the event-type rule
 within real dispatch batches; protects hazards the model under-ranks (for example, never scoring an event below its
 type's historical rate); recalibrates probabilities on recent years; and adds better exposure data such as housing
 units or property values.
@@ -263,8 +263,7 @@ Research} 12, 2825--2830.
 \end{enumerate}
 \end{small}
 
-\section*{AI-use disclosure}
-{\small Claude (Anthropic) and OpenAI Codex assisted with code, documentation, slides and report drafting, as logged
+\medskip\noindent\textbf{AI-use disclosure.} {\small Claude (Anthropic) and OpenAI Codex assisted with code, documentation, slides and report drafting, as logged
 in \texttt{AI\_USE.md}. All code was run on the full data by the team, and every reported number is generated from
 the result files.}
 
