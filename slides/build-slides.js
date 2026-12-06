@@ -318,7 +318,7 @@ pres.addSection({ title: "Act 3: The twists and the lesson" });
   txt(s, `${WEST_FIRE.serious} of ${num(w.b.positives)}`, { x: 5.5, y: 2.38, w: 3.9, h: 0.55, fontFace: HEAD, fontSize: 30 });
   txt(s, "serious western losses were wildfires.", { x: 5.5, y: 2.92, w: 3.9, h: 0.3, fontSize: 13 });
   txt(s, [
-    { text: `Simple rule reached ${WEST_FIRE.baseline} of ${WEST_FIRE.serious}; the forest ${WEST_FIRE.forest}, though it found ${WEST_FIRE.otherGain} more flood, wind and hail cases.`, options: { breakLine: true } },
+    { text: `Simple rule reached ${WEST_FIRE.baseline} of ${WEST_FIRE.serious}; the forest ${WEST_FIRE.forest}, though it found ${WEST_FIRE.otherGain} more cases of other types, mostly wind and flood.`, options: { breakLine: true } },
     { text: " ", options: { breakLine: true, fontSize: 6 } },
     { text: "The forest learned wildfire risk where wildfires are rare." },
   ], { x: 5.5, y: 3.3, w: 3.85, h: 1.55, fontSize: 12, color: C.muted });
