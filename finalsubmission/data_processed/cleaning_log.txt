@@ -1,0 +1,12 @@
+Raw NOAA rows (15 files, 2010-2024): 965,331
+Duplicate EVENT_IDs removed: 0
+Excluded events outside the 50 states + DC (marine areas, territories): 40,578
+Damage status: zero 540,804 (58.5%), positive 205,447 (22.2%), missing 178,502 (19.3%)
+High damage (>= $100,000, 2024 dollars): 26,841
+High damage in nominal dollars (for comparison): 25,299
+Negative durations set to missing: 0
+Unparseable begin times: 0
+County-coded events: 553,395; zone-coded events: 371,358
+County-coded events with no population match: 1,162
+Final rows: 924,753; columns: 34
+Rows by split: train 603,893, test 205,135, tune 115,725

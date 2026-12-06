@@ -1,0 +1,22 @@
+|--- category__event_type_Tornado <= 0.50
+|   |--- numeric__magnitude <= 69.50
+|   |   |--- category__event_type_Flash Flood <= 0.50
+|   |   |   |--- weights: [428781.00, 12110.00] class: 0
+|   |   |--- category__event_type_Flash Flood >  0.50
+|   |   |   |--- weights: [34115.00, 3438.00] class: 0
+|   |--- numeric__magnitude >  69.50
+|   |   |--- category__event_type_High Wind <= 0.50
+|   |   |   |--- weights: [3308.00, 1148.00] class: 0
+|   |   |--- category__event_type_High Wind >  0.50
+|   |   |   |--- weights: [1282.00, 74.00] class: 0
+|--- category__event_type_Tornado >  0.50
+|   |--- numeric__duration_hours <= 0.09
+|   |   |--- numeric__duration_hours <= 0.03
+|   |   |   |--- weights: [3025.00, 288.00] class: 0
+|   |   |--- numeric__duration_hours >  0.03
+|   |   |   |--- weights: [3706.00, 1136.00] class: 0
+|   |--- numeric__duration_hours >  0.09
+|   |   |--- numeric__duration_hours <= 0.26
+|   |   |   |--- weights: [1765.00, 1205.00] class: 0
+|   |   |--- numeric__duration_hours >  0.26
+|   |   |   |--- weights: [325.00, 485.00] class: 1

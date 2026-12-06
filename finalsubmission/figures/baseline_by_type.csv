@@ -1,0 +1,45 @@
+event_type,events,observed,predicted
+Thunderstorm Wind,46314,0.0198,0.027
+Hail,18648,0.0301,0.0165
+Drought,11252,0.002,0.0025
+Flash Flood,10958,0.0565,0.0916
+High Wind,9524,0.0142,0.035
+Winter Weather,8102,0.0033,0.0042
+Excessive Heat,7324,0.0,0.0105
+Flood,6874,0.0416,0.0969
+Heat,6185,0.0,0.0007
+Winter Storm,6033,0.0058,0.0268
+Heavy Snow,5744,0.0035,0.0147
+Tornado,3999,0.2186,0.2609
+Heavy Rain,2475,0.0016,0.0098
+Strong Wind,2135,0.0089,0.0237
+Extreme Cold/Wind Chill,1775,0.0017,0.0093
+Dense Fog,1351,0.0118,0.0039
+Frost/Freeze,1222,0.0,0.007
+Cold/Wind Chill,1189,0.0008,0.0292
+Blizzard,946,0.0222,0.0549
+Wildfire,879,0.2696,0.1477
+Tropical Storm,775,0.1974,0.2828
+Lightning,682,0.1525,0.1619
+Coastal Flood,637,0.0408,0.1105
+Funnel Cloud,608,0.0,0.0
+High Surf,543,0.0037,0.0042
+Ice Storm,382,0.0759,0.1904
+Debris Flow,363,0.0386,0.0929
+Dust Storm,328,0.0213,0.0459
+Lake-Effect Snow,231,0.0779,0.1332
+Rip Current,187,0.0,0.0
+Avalanche,99,0.0202,0.0098
+Storm Surge/Tide,96,0.1042,0.3214
+Hurricane (Typhoon),74,0.7027,0.758
+Astronomical Low Tide,72,0.0278,0.0
+Tropical Depression,56,0.0,0.366
+Sleet,51,0.0,0.0608
+Dense Smoke,49,0.0,0.0
+Freezing Fog,33,0.0,0.0097
+Sneakerwave,26,0.0,0.0556
+Dust Devil,17,0.0588,0.0206
+Volcanic Ashfall,8,0.0,0.0
+Lakeshore Flood,7,0.1429,0.3
+Tsunami,7,0.2857,0.5789
+Seiche,5,0.0,0.0

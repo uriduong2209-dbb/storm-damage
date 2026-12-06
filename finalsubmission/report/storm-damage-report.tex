@@ -1,0 +1,270 @@
+% Course report, 42.510 Statistical Learning for Data Science (LS02 Group 1)
+% Build with:  python report/build-report.py
+% Numbers and result tables are generated from the analysis outputs into report/generated/.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=20mm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+\graphicspath{{../figures/}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\input{generated/numbers}
+\makeatletter\newcommand{\rows}[1]{\@@input #1 }\makeatother % row files inside tables
+\emergencystretch=2em
+\sloppy % long file paths in \texttt cannot hyphenate
+
+\title{\vspace{-12mm}\textbf{Which storm reports should inspectors visit first?}}
+\author{Duong Hue Linh (1011370), Zhang Yakun (1011371), Nguyen Le Quynh Nhu (1011367)\\[2pt]
+  \small 42.510 Statistical Learning for Data Science \quad Cohort LS02, Team 1}
+\date{\vspace{-4mm}}
+
+\begin{document}
+\maketitle
+\vspace{-6mm}
+
+\begin{abstract}
+\noindent After severe weather, emergency managers can inspect only a small share of damage reports. We asked whether
+basic facts in a US storm report (type, place, timing, duration, strength and local population) can rank reports so
+that inspectors reach events with at least US\$100,000 of property damage (2024 dollars) first. We built a table of
+\Nkept{} NOAA storm events from 2010--2024, adjusted losses for inflation, and compared a event-type baseline with
+lasso logistic regression and a random forest, fitted on 2010--2019, tuned on 2020--2021 and tested once on
+2022--2024. With the same budget of \Nvisits{} visits (the top 5\%), the random forest reached \FHits{} of \Npos{}
+high-loss events (\FRecall), against \BHits{} (\BRecall) for the baseline: a gain of \Gain{} percentage points
+(paired 95\% episode-bootstrap interval \GainLo{} to \GainHi). In a region excluded from fitting (the West) the
+advantage disappeared, largely because the forest under-ranked wildfires. The ranking is useful for triage but should
+be validated locally before use.
+\end{abstract}
+
+\section{Problem and relevance}
+\textbf{Decision.} State and county emergency managers must decide which storm reports to inspect first when
+inspection teams are scarce. A ranking that puts likely high-loss events at the top helps them reach serious damage
+sooner. The audience is these managers and the inspectors they dispatch.
+
+\textbf{Target.} For each reported storm event, the outcome is whether recorded property damage reached US\$100,000 in
+2024 dollars; the threshold was fixed in the proposal before modelling. We evaluate a fixed budget: inspectors visit
+the 5\% of events ranked highest. The claim is predictive, not causal: we do not estimate what causes damage or the
+effect of using a model. The decision time is the end of an event, because the archive records event times but not
+when a report was first received.
+
+\section{Data curation}
+\textbf{Sources and licence.} Three public sources were retrieved by \texttt{get\_data.py} on 17 Nov 2026 without an
+account or key: the NOAA/NCEI Storm Events Database~[1] (15 annual ``details'' files, 2010--2024; exact file revisions are
+logged in \texttt{data\_raw/ACCESS\_LOG.txt}), US Census county population estimates (2010--2019 and 2020--2024
+vintages)~[2], and the BLS consumer price index CPI-U (series CPIAUCSL) via FRED~[3]. NOAA, Census and BLS data are US
+federal government works and are in the public domain; FRED's terms of use apply to its download service and ask
+users to cite the source. Raw files are not redistributed: \texttt{get\_data.py} re-creates them. The data contain no
+personal identifiers.
+
+\textbf{Construction.} The unit of observation is one reported storm event (NOAA event ID). The cleaning script
+applies the steps in Table~\ref{tab:construction}; it writes every count to a cleaning log and documents all 34
+columns in a data dictionary (\texttt{analysis/01\_clean.py}; \texttt{data\_processed/cleaning\_log.txt};
+\texttt{data\_processed/data\_dictionary.md}).
+
+\begin{table}[ht]
+\centering\small
+\caption{Construction of the analysis table (\texttt{data\_processed/events.parquet}).}\label{tab:construction}
+\begin{tabularx}{\textwidth}{@{}p{17mm}Lp{50mm}@{}}
+\toprule
+Step & Rule and reason & Result \\
+\midrule
+Combine & Stack the 15 annual files; one row per event ID. & \Nraw{} rows; \Ndups{} duplicates \\
+Scope & Keep the 50 states and DC; marine areas and territories have no county population or Census region. & \Noutside{} removed; \Nkept{} kept \\
+Damage & Parse text such as ``18.00K'' or ``2.00M'' into dollars; blank or unreadable values stay missing, not zero. & zero \Pzero, positive \Ppositive, missing \Pblank \\
+Inflation & Multiply by CPI-U (2024 annual mean) / CPI-U (event-year mean), so the threshold means the same in every year. & e.g.\ \$70,000 in 2010 $=$ \$100,694 \\
+Outcome & \texttt{high\_damage} $=1$ if damage in 2024 dollars $\ge$ \$100,000; 0 if below; missing if damage is missing. & \Nserious{} of \Nknown{} known (\Pserious) \\
+Features & Month, season, start hour and duration from event times; county population (county-coded events) and state population (all events) joined by year. & \Nzone{} zone-coded events get state population only; \Nunmatched{} county events unmatched \\
+Split & Fixed by year before modelling: train 2010--2019, tune 2020--2021, test 2022--2024. & \Ntrain{} / \Ntune{} / \Ntest \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Quality checks and exploratory findings.} Outcome-related summaries use training years only. In training
+years \NtrainSerious{} of \NtrainKnown{} events with known damage were high loss (4.0\%), so accuracy is
+uninformative and we use recall and precision-based metrics. Five types (thunderstorm wind, flash flood, tornado,
+flood, hail) hold 70.7\% of high-loss events.
+\begin{itemize}
+\item \textbf{Missing damage is not random.} Across 120 NWS forecast offices the median office left 7.8\% of damage
+fields blank, the 90th percentile 45\% and the highest 94\%. Flood and flash-flood records are never blank; hail
+records 28\%. The main analysis keeps known values only, and a sensitivity analysis counts blanks as zero.
+\item \textbf{Reporting drifts over time.} The share of events with positive damage fell from 27\% in 2010 to
+17--21\% in 2022--2024, while blanks rose from 17\% to 21--24\% (Figure~\ref{fig:status}).
+\item \textbf{Leakage.} Tornado EF ratings are assigned after a damage survey. The high-loss rate rises with the
+rating (\EFrates; training tornadoes), and unrated (EFU) tornadoes are never high loss. EF rating and the surveyed path
+length and width are therefore excluded from the main models. The location coding (county or forecast zone) is fully
+determined by event type and was not used.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.8\textwidth]{eda_damage_status_by_year.png}
+\caption{Share of events whose damage is recorded as zero, missing or positive, by year (all years; describes how data
+were recorded). Source: \texttt{analysis/02\_eda.py}.}\label{fig:status}
+\end{figure}
+
+\textbf{Limitations of the data.} The archive contains only reported events. Damage values are office estimates made
+with varying practice. Population is a coarse proxy for property exposure and is available only at state level for
+the 40\% of events coded by forecast zone. The two Census vintages are based on different censuses, which introduces
+a small break in 2020.
+
+\section{Methods and validation}
+\textbf{Baseline.} Each event is scored with its event type's high-loss rate in the training years (e.g.\ tornado
+26.1\%, flash flood 9.2\%, hail 1.7\%); unseen types receive the overall training rate.
+
+\textbf{Predictors.} Event type, Census region, season, start hour, duration, magnitude (wind speed or hail size) and
+log county and state population. Medians, missing-value indicators, one-hot encoders and scaling are fitted on
+training rows only. Damage fields, narratives, deaths, injuries, EF rating and surveyed tornado dimensions are excluded.
+
+\textbf{Competing models.} \emph{Lasso logistic regression} (L1 penalty; scikit-learn~[4]) adds event-type-by-region and magnitude
+interactions; the penalty keeps only the terms that help, which keeps the model interpretable. A \emph{random forest}
+(100 trees) captures nonlinear combinations; a depth-three decision tree gives a readable example (training tornadoes
+under 2 minutes: 8.7\% high loss; over 16 minutes: 59.9\%). Settings were chosen on 2020--2021 by recall in the top
+5\%, with average precision breaking ties: lasso $C=1$ (grid 0.001--1) and a forest of depth 24 with at least 10
+events per leaf (three depth/leaf pairs). This criterion matches the intended use, a fixed inspection budget.
+
+\textbf{Evaluation.} Each method ranks the test events and selects the top 5\% (rounded up), breaking ties with a
+fixed seed. Recall $=$ high-loss events found / all high-loss events; precision $=$ found / visits. Average precision
+(AP) summarises ranking quality at every cut-off; the Brier score and calibration bands assess the probabilities.
+Uncertainty comes from 500 bootstrap samples of storm episodes (one storm system, possibly many events), with the
+same draws for every model so that differences are paired. \textbf{Transfer:} all models were refitted without the
+West and tested on Western events; region features were dropped in this scenario because the held-out region has no
+training examples. \textbf{Sensitivity:} adding EF ratings, and counting missing damage as zero.
+\textbf{Disclosure:} the baseline's test-year scores were computed (in \texttt{03\_baseline.py}) before the model
+comparison; model settings were selected on 2020--2021 only.
+
+\section{Results}
+Test years 2022--2024 contain \Ntestknown{} events with known damage, of which \Npos{} (\Prev) are high loss; every
+method selected \Nvisits{} events (Table~\ref{tab:results}, Figure~\ref{fig:main}).
+
+\begin{table}[ht]
+\centering\small
+\caption{Test-year results at a 5\% budget, with 95\% storm-episode bootstrap intervals. Random selection would reach
+about 5\% of high-loss events with precision \Prev.}\label{tab:results}
+\begin{tabular}{@{}lrlrlr@{}}
+\toprule
+Method & Found & Recall [95\% CI] & Precision & AP [95\% CI] & Brier \\
+\midrule
+\rows{generated/table-results.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+The forest reached \Extra{} more high-loss events than the baseline: $+$\Gain{} percentage points of recall (paired
+95\% interval \GainLo{} to \GainHi) and $+$\APGain{} AP (\APGainLo{} to \APGainHi). The lasso also beat the
+baseline, by a smaller margin: $+$\LGain{} points (\LGainLo{} to \LGainHi). One forest visit in four found serious damage
+(\FPrecision), against about one in \RandomOneIn{} at random.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.78\textwidth]{test-main.png}
+\caption{Share of 2022--2024 high-loss events reached by the top 5\%, with 95\% storm-episode bootstrap
+intervals.}\label{fig:main}
+\end{figure}
+
+\textbf{Where the ranking fails.} The forest missed \Nmissed{} high-loss events, concentrated in wind, hail and flash-flood
+damage (Table~\ref{tab:hazards}); tornadoes take \TorVisits{} of the \Nvisits{} visits. A single national shortlist
+therefore serves hazards unevenly.
+
+\begin{table}[ht]
+\centering\small
+\caption{Random forest, test years: high-loss events reached and missed by hazard.}\label{tab:hazards}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Event type & High-loss events & Found & Missed & Visits used \\
+\midrule
+\rows{generated/table-hazards.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Calibration.} Forest probabilities run high overall: events rated 10--20\% averaged \CalPred{} predicted but
+\CalObs{} observed (\CalN{} events), consistent with the drift from 4.0\% high-loss events in training years to
+\Prev{} in test years (Figure~\ref{fig:cal}). Wildfires go the other way (\FirePred{} predicted, \FireObs{}
+observed). The lasso is least reliable at the top: its highest band predicts far more risk than occurs (Figure~\ref{fig:cal}). The ranking supports triage, but stated probabilities need local recalibration.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.78\textwidth]{test-calibration.png}
+\caption{Calibration in the test years: mean predicted probability against the observed high-loss rate in each
+probability band. Points below the dashed line mean the model assigns more risk than observed.}\label{fig:cal}
+\end{figure}
+
+\textbf{Transfer and sensitivity.} Table~\ref{tab:scenarios} repeats the comparison under alternative designs.
+Fitted without the West, the baseline reached \WBHits{} of \WPos{} Western high-loss events, the forest \WFHits{} and
+the lasso \WLHits; the forest-minus-baseline interval includes zero, so the national advantage did not transfer. The lasso fell below both, likely because without region terms it relies on national type and magnitude patterns that fit the West poorly.
+Wildfires were \WFirePos{} of the \WPos{} Western high-loss events: the baseline reached \WFireB{} of them and the
+forest \WFireF, while the forest found \WOtherGain{} more events of other types (chiefly \WOtherTypes;
+\texttt{figures/west-by-type.csv}). Having learned wildfire risk mostly where wildfires are rare, the forest
+under-ranks them. Adding survey-based EF ratings raised forest recall only to \EFRecall{}, so excluding them costs
+little; counting missing damage as zero enlarges the pool and the budget, and the forest's lead is similar (Table~\ref{tab:scenarios}).
+
+\begin{table}[ht]
+\centering\small
+\caption{Recall in the top 5\% under alternative designs; the last column is the forest minus the baseline in
+percentage points, with its paired 95\% interval.}\label{tab:scenarios}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Scenario & Visits & Baseline & Lasso & Forest & Forest $-$ baseline \\
+\midrule
+\rows{generated/table-scenarios.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+\textbf{Answer.} Within limits, yes: using only facts recorded in the storm report (available by the end of the event), a random forest reached about
+\FRecallR{} of high-loss events with 5\% of visits, against \BRecallR{} for a event-type rule and about 5\% at
+random. The gain is real but closes only about a sixth of the gap to a perfect ranking, which would reach every high-loss
+event with these visits; missing exposure data, such as what property lay in the storm's path, is a likely reason.
+
+\textbf{Failures and fairness.} The ranking concentrates visits on tornadoes and under-serves hail, wind and flash-flood
+damage, and it did not transfer to the West. Ranking by dollars favours expensive property, so priorities should be
+reviewed alongside vulnerability and safety, with human override. Damage records omit unreported events and differ
+across offices, so results describe reported events only.
+
+\textbf{Next step.} A local pilot that records when each report arrives; compares the forest with the event-type rule
+within real dispatch batches; protects hazards the model under-ranks (for example, never scoring an event below its
+type's historical rate); recalibrates probabilities on recent years; and adds better exposure data such as housing
+units or property values.
+
+\section{Reproducibility and contributions}
+Code and processed data are in the team repository. \texttt{get\_data.py} downloads the raw files;
+\texttt{analysis/01\_clean.py} to \texttt{06\_evaluate.py} rebuild the table, models, results and figures in order;
+\texttt{report/build-report.py} and \texttt{slides/build-slides.js} rebuild this report and the slides from the result
+files. Seeds are fixed (2026). Data sources, fields and transformations are documented in \texttt{DATA\_GUIDE.md} and
+\texttt{data\_processed/data\_dictionary.md}.
+
+\textbf{Contributions.} Duong Hue Linh: data acquisition, cleaning, joins and data dictionary; exploratory analysis,
+missingness and leakage checks; baseline. Zhang Yakun: lasso and random forest implementation and tuning. Nguyen Le
+Quynh Nhu: evaluation, uncertainty analysis, figures and report. All members contributed to the presentation and
+reviewed the report.
+
+\section*{References}
+\begin{small}
+\begin{enumerate}[label={[\arabic*]},leftmargin=7mm]
+\item NOAA National Centers for Environmental Information. Storm Events Database, bulk CSV files, 2010--2024.
+\url{https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/} (accessed 17 Nov 2026).
+\item US Census Bureau. County population totals, vintages 2019 and 2024.
+\url{https://www2.census.gov/programs-surveys/popest/datasets/} (accessed 17 Nov 2026).
+\item US Bureau of Labor Statistics. Consumer Price Index for All Urban Consumers (CPIAUCSL), retrieved from FRED,
+Federal Reserve Bank of St.\ Louis. \url{https://fred.stlouisfed.org/series/CPIAUCSL} (accessed 17 Nov 2026).
+\item Pedregosa, F.\ et al.\ (2011). Scikit-learn: Machine learning in Python. \emph{Journal of Machine Learning
+Research} 12, 2825--2830.
+\end{enumerate}
+\end{small}
+
+\medskip\noindent\textbf{AI-use disclosure.} {\small Claude (Anthropic) and OpenAI Codex assisted with code, documentation, slides and report drafting, as logged
+in \texttt{AI\_USE.md}. All code was run on the full data by the team, and every reported number is generated from
+the result files.}
+
+\end{document}
