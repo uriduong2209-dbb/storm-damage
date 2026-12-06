@@ -1,6 +1,6 @@
 # Slides
 
-`storm-damage-slides.pptx` is the presentation (11 slides, about 13-14 minutes,
+`storm-damage-slides.pptx` is the presentation (12 slides including the cover, about 13-14 minutes,
 speaker notes on every slide). `storm-damage-slides.pdf` is the same deck as a PDF.
 
 ## Rebuild
@@ -19,6 +19,6 @@ models change.
 ## Speakers
 | Slides | Speaker | Part |
 |---|---|---|
-| 1-3 | Duong Hue Linh | The problem, the data, two data traps |
-| 4-6 | Zhang Yakun | How the ranking works, the three methods, main result |
-| 7-11 | Nguyen Le Quynh Nhu | Who is missed, calibration, the West, sensitivity, recommendation |
+| 1-4 | Duong Hue Linh | Cover, the problem, the data, two data traps |
+| 5-7 | Zhang Yakun | How the ranking works, the three methods, main result |
+| 8-12 | Nguyen Le Quynh Nhu | Who is missed, calibration, the West, sensitivity, recommendation |

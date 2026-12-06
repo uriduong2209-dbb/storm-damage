@@ -1,6 +1,6 @@
 // Build the storytelling presentation: slides/storm-damage-slides.pptx and .pdf
 // Run from the repository root:  node slides/build-slides.js   (add --no-pdf to skip the PDF)
-// The PDF needs LibreOffice: sudo apt-get install -y libreoffice-impress fonts-crosextra-carlito fonts-crosextra-caladea
+// PDF export uses PowerPoint on Windows, or LibreOffice on other platforms.
 // Model results are read from figures/final-results.csv, final-subgroups.csv and
 // final-calibration.csv (written by analysis/06_evaluate.py). Data and EDA figures
 // come from data_processed/cleaning_log.txt and figures/eda_tables.txt (copied below).
@@ -94,6 +94,33 @@ function hbar(s, { x, y, w, h, value, lo, hi, max, color, label, valueText }) {
   txt(s, valueText, { x: bx + (hi != null ? hi : value) * scale + 0.12, y: y - 0.02, w: 2.6, h: h + 0.04, fontSize: 14, valign: "middle" });
 }
 
+// Cover uses the existing deck palette and typography; analytical slides follow unchanged.
+pres.addSection({ title: "Cover" });
+{
+  const s = pres.addSlide({ sectionTitle: "Cover" });
+  s.background = { color: C.paper };
+  txt(s, "42.510 Statistical Learning for Data Science", {
+    x: 0.65, y: 0.55, w: 8.7, h: 0.35, fontSize: 14, color: C.muted,
+  });
+  txt(s, "Storm Damage Triage", {
+    x: 0.65, y: 1.45, w: 8.7, h: 0.8, fontFace: HEAD, fontSize: 42,
+    color: C.gold, objectName: "Title",
+  });
+  txt(s, "Which storm reports should inspectors visit first?", {
+    x: 0.65, y: 2.45, w: 8.7, h: 0.6, fontSize: 24, objectName: "Subtitle",
+  });
+  txt(s, "US storm events, 2010-2024", {
+    x: 0.65, y: 3.25, w: 8.7, h: 0.35, fontSize: 16, color: C.muted,
+  });
+  txt(s, "Duong Hue Linh (1011370)\nZhang Yakun (1011371)\nNguyen Le Quynh Nhu (1011367)", {
+    x: 0.65, y: 4.05, w: 7.1, h: 0.85, fontSize: 15,
+  });
+  txt(s, "LS02 Group 1", {
+    x: 7.7, y: 4.85, w: 1.65, h: 0.3, fontSize: 13, color: C.muted, align: "right",
+  });
+  s.addNotes("About 15 seconds. Introduce the team and our question: how should emergency managers prioritise storm reports when inspectors can visit only a small share? Then move directly to the inspection-budget example. Sources: Project_Proposal_5.2.pdf for the research question; report/storm-damage-report.tex for the current author list. The team must confirm the roster change separately before submission.");
+}
+
 // ======================= ACT 1: Linh =======================
 pres.addSection({ title: "Act 1: The problem and the data" });
 
@@ -114,7 +141,6 @@ pres.addSection({ title: "Act 1: The problem and the data" });
     { text: " ", options: { breakLine: true, fontSize: 8 } },
     { text: "Can the basic facts in a storm report show which storms caused at least $100,000 of property damage, so inspectors go there first?" },
   ], { x: 5.0, y: 2.55, w: 4.5, h: 2.0, fontSize: 16 });
-  txt(s, "Duong Hue Linh  ·  Zhang Yakun  ·  Nguyen Le Quynh Nhu", { x: 5.0, y: 4.7, w: 4.5, h: 0.3, fontSize: 12, color: C.muted });
   s.addNotes("About 1 minute. Picture a county emergency office after a night of storms: 300 damage reports and inspectors for only 15 visits, 5 in every 100. Somewhere in the pile are the serious cases, $100,000 or more in 2024 dollars. Our question: can the basic facts in a storm report help the office choose which 15 to visit first?");
 }
 
@@ -385,14 +411,65 @@ pres.writeFile({ fileName: OUT }).then(async () => {
 
   // Also export a PDF with LibreOffice (headless). Skip with --no-pdf.
   if (process.argv.includes("--no-pdf")) return;
-  const { execSync } = require("child_process");
+  const { execFileSync } = require("child_process");
   const soffice = process.env.SOFFICE || "soffice";
-  try {
-    execSync(`${soffice} --headless --convert-to pdf --outdir "${__dirname}" "${OUT}"`, { stdio: "ignore", timeout: 180000 });
-    console.log("Wrote " + OUT.replace(/\.pptx$/, ".pdf"));
-  } catch (e) {
-    console.log("PDF not created: LibreOffice not found. Install it once with:\n" +
-      "  sudo apt-get update && sudo apt-get install -y libreoffice-impress fonts-crosextra-carlito fonts-crosextra-caladea\n" +
-      "or export the PDF from PowerPoint (File > Export > PDF).");
+  const pdf = OUT.replace(/\.pptx$/, ".pdf");
+  const temporaryPdf = OUT.replace(/\.pptx$/, ".export.pdf");
+  let powerPointError;
+  if (process.platform === "win32") {
+    // Pass paths through the environment, never interpolate them into shell code.
+    const command = [
+      "$ErrorActionPreference = 'Stop'",
+      "$app = $null; $deck = $null",
+      "try {",
+      "  $app = New-Object -ComObject PowerPoint.Application",
+      "  $deck = $app.Presentations.Open($env:STORM_PPTX_INPUT, -1, 0, 0)",
+      "  $deck.SaveAs($env:STORM_PDF_OUTPUT, 32)",
+      "} finally {",
+      "  if ($null -ne $deck) { $deck.Close() }",
+      "  if ($null -ne $app) { $app.Quit() }",
+      "}",
+    ].join("\n");
+    try {
+      execFileSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", command], {
+        env: { ...process.env, STORM_PPTX_INPUT: OUT, STORM_PDF_OUTPUT: temporaryPdf },
+        stdio: "pipe", timeout: 180000, windowsHide: true,
+      });
+      if (!fs.existsSync(temporaryPdf) || fs.statSync(temporaryPdf).size === 0) {
+        throw new Error("PowerPoint did not create the PDF");
+      }
+      fs.copyFileSync(temporaryPdf, pdf);
+      fs.unlinkSync(temporaryPdf);
+      console.log("Wrote " + pdf + " (PowerPoint)");
+      return;
+    } catch (e) {
+      powerPointError = e;
+      if (fs.existsSync(temporaryPdf)) fs.unlinkSync(temporaryPdf);
+    }
   }
+  try {
+    const exportDir = fs.mkdtempSync(path.join(require("os").tmpdir(), "storm-slides-"));
+    try {
+      execFileSync(soffice, ["--headless", "--convert-to", "pdf", "--outdir", exportDir, OUT], {
+        stdio: "pipe", timeout: 180000, windowsHide: true,
+      });
+      const exportedPdf = path.join(exportDir, path.basename(pdf));
+      if (!fs.existsSync(exportedPdf) || fs.statSync(exportedPdf).size === 0) {
+        throw new Error("LibreOffice did not create the PDF");
+      }
+      fs.copyFileSync(exportedPdf, pdf);
+    } finally {
+      const exportedPdf = path.join(exportDir, path.basename(pdf));
+      if (fs.existsSync(exportedPdf)) fs.unlinkSync(exportedPdf);
+      fs.rmdirSync(exportDir);
+    }
+    console.log("Wrote " + pdf + " (LibreOffice)");
+  } catch (e) {
+    throw new Error("Slide PDF export failed. Any existing PDF is from an earlier build. " +
+      "Install PowerPoint or LibreOffice, or export the current PPTX manually. " +
+      (powerPointError ? "PowerPoint: " + powerPointError.message + "; " : "") + e.message);
+  }
+}).catch((error) => {
+  console.error(error.message);
+  process.exitCode = 1;
 });
